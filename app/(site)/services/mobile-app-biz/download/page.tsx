@@ -175,12 +175,12 @@ function StepList({ steps }: { steps: Step[] }) {
               <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-slate-500">
                 <span className="text-slate-400">Stuck?</span>
                 <a
-                  href="https://wa.me/919321028664"
+                  href="https://wa.me/919821309060"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded text-[#006569] underline underline-offset-2 hover:text-[#045A57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]"
                 >
-                  WhatsApp +91 93210 28664
+                  WhatsApp +91 98213 09060
                 </a>
                 <span aria-hidden="true" className="text-slate-300">
                   &middot;

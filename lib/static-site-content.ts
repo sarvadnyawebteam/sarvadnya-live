@@ -311,8 +311,8 @@ export const STATIC_HOME_FAQ: { question: string; answer: string; category: stri
 /** Public contact fields only — the live `settings` map, snake_case (see lib/site-settings.ts). */
 export const STATIC_SITE_SETTINGS: SiteSettingsShape = {
     support_phone: '9821309060',
-    // CHANGE: 2026-11-30 — owner: 9321028664 is the official WhatsApp number.
-    whatsapp_phone: '9321028664',
+    // CHANGE: 2026-12-28 — owner: 9821309060 is the official WhatsApp number.
+    whatsapp_phone: '9821309060',
     support_email: 'info@sarvadnyainfotech.com',
     office_address: '73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra',
     // CHANGE: 2026-11-30 — owner: official company profiles everywhere. DB values win

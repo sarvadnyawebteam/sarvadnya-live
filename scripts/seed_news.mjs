@@ -33,6 +33,8 @@
 // Both slugs are also in the committed news ticker snapshot in lib/static-site-content.ts.
 // CHANGE: 2026-11-30 - owner: 9321028664 is the official WhatsApp number; all CTA
 // copy in this seed now uses it instead of the retired 98709 42557.
+// CHANGE: 2026-12-28 - owner moved the official WhatsApp number to 9821309060; all CTA
+// copy in this seed now uses +91 98213 09060.
 // CHANGE: 2026-11-30 - owner: support article with the supplied figures (average 15-minute
 // first response, 150+ queries resolved daily). Linked from the Expert Advice service and
 // added to the committed ticker snapshot in lib/static-site-content.ts.
@@ -158,7 +160,7 @@ The app needs an active plan to keep syncing with Tally. The trial ends after 7 
 
 Need the trial set up for you?
 
-This is the part most businesses prefer to hand over. We are a Tally Certified Partner since 2008 and we install the connector, add your companies and hand the app over to your team in one remote session, so the trial is spent using the app instead of setting it up. Message us on WhatsApp at +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com.
+This is the part most businesses prefer to hand over. We are a Tally Certified Partner since 2008 and we install the connector, add your companies and hand the app over to your team in one remote session, so the trial is spent using the app instead of setting it up. Message us on WhatsApp at +91 98213 09060, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com.
 
 To do it yourself, start on our download page at /services/mobile-app-biz/download - the link there is the same one for the mobile phone and for the Tally computer.`,
   },
@@ -390,7 +392,7 @@ How to plan the 2027 renewal cycle:
 
 One closure still matters in 2027: TSS renewal on Tally.ERP 9 was discontinued for all customers from 16 August 2026. There is no ERP 9 renewal to buy, so the decision there is an upgrade to TallyPrime, not another year of the old subscription.
 
-Need the renewal done for you? Send the serial number to Sarvadnya Infotech LLP on WhatsApp at +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also see the 1-year and 2-year plan options and pay online on our TSS renewal page once the period is confirmed.`,
+Need the renewal done for you? Send the serial number to Sarvadnya Infotech LLP on WhatsApp at +91 98213 09060, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also see the 1-year and 2-year plan options and pay online on our TSS renewal page once the period is confirmed.`,
   },
   {
     slug: 'tally-3-star-partner-mumbai',
@@ -1514,7 +1516,7 @@ What to check before you choose a module:
 
 If your team spends a working day every quarter hunting for scanned bills, an accounting linked document store pays for itself quietly. If you already have a neat physical filing system and no audit pressure, the case is weaker. The quickest way to judge it is a free demo - bring one messy voucher and your messiest folder.
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement TallyPrime add-on modules and document attachment for TallyPrime and Tally ERP 9, configure storage and permissions with you, and support businesses in Mumbai, Navi Mumbai and across India. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com - see our add-ons page or ask us what fits your voucher flow.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement TallyPrime add-on modules and document attachment for TallyPrime and Tally ERP 9, configure storage and permissions with you, and support businesses in Mumbai, Navi Mumbai and across India. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com - see our add-ons page or ask us what fits your voucher flow.`,
   },
   // CHANGE: 2026-10-26 — replaces three pre-seed admin posts that had NO `slug` field.
   // Those docs could never be reached by the upsert below (it matches on `slug`) and could
@@ -1814,7 +1816,7 @@ A ten minute test you can run today
 
 If any of those five steps takes more than a minute, the audit will too. The fix is not more staff in March. It is attaching the document when the entry is made.
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, set up the folder structure and permissions with your team, and support businesses across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com for a free demo - bring one old voucher and the folder you keep its bill in.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, set up the folder structure and permissions with your team, and support businesses across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com for a free demo - bring one old voucher and the folder you keep its bill in.`,
   },
   {
     slug: 'attach-documents-in-tallyprime',
@@ -1924,7 +1926,7 @@ What to check before you install one
 - How the module behaves if a file is moved or renamed
 - Whether the vendor supports your exact TallyPrime release
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, agree the folder structure and permissions with your team, and support businesses across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com. A free demo takes one opened voucher to show the whole flow from entry to attached bill.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, agree the folder structure and permissions with your team, and support businesses across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com. A free demo takes one opened voucher to show the whole flow from entry to attached bill.`,
   },
   {
     slug: 'audit-document-struggles-and-solutions',
@@ -2023,7 +2025,7 @@ A quieter audit season
 
 The purpose is not to impress an auditor. It is to stop losing working days to a search for paper. Teams that attach as they go usually find that the audit becomes a review of the books rather than an investigation of the filing cabinet.
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, set up storage, folder structure and permissions with your team, and support businesses in Mumbai, Navi Mumbai and across India. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com to book a free demo.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We implement the Document Management System for TallyPrime, set up storage, folder structure and permissions with your team, and support businesses in Mumbai, Navi Mumbai and across India. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com to book a free demo.`,
   },
   {
     // CHANGE: 2026-11-28 — new task-based post for the bank-import query cluster. Links to the
@@ -2078,7 +2080,7 @@ A short close checklist
 - Check TSS status when matching stops working suddenly
 - Keep the export file with the period's working papers
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We set up bank reconciliation and importers for businesses across Mumbai, Navi Mumbai and India, and our AMC team handles the exceptions that a file cannot resolve. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We set up bank reconciliation and importers for businesses across Mumbai, Navi Mumbai and India, and our AMC team handles the exceptions that a file cannot resolve. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com.`,
   },
   {
     // CHANGE: 2026-11-28 — new task-based post for the Excel-to-Tally query cluster. Links to the
@@ -2125,7 +2127,7 @@ Keep the original sheet
 
 The spreadsheet is your audit trail for the import. Keep it with the period's working papers, along with a note of which importer was used. That makes a later question about a single entry answerable in minutes.
 
-Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We configure importers for your exact sheet, validate the first batch with you, and support the setup across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 93210 28664, or email info@sarvadnyainfotech.com.`,
+Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We configure importers for your exact sheet, validate the first batch with you, and support the setup across Mumbai, Navi Mumbai and India. Call 022 49647959 or 022 49742200, WhatsApp +91 98213 09060, or email info@sarvadnyainfotech.com.`,
   },
   {
     // CHANGE: 2026-11-30 — owner-supplied support figures: average first response around
@@ -2173,7 +2175,7 @@ AMC remains our priority-support plan: a 15-minute response commitment, unlimite
 
 Talk to a human today
 
-Send a WhatsApp message to +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also read the full priority-support detail on [[AMC Support|/services/amc]]. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
+Send a WhatsApp message to +91 98213 09060, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also read the full priority-support detail on [[AMC Support|/services/amc]]. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
   },
   {
     // CHANGE: 2026-12-24 — 2027-focused flagship article: "best tally settings in 2027".
@@ -2251,7 +2253,7 @@ Open the Balance Sheet, Profit and Loss, Day Book and GST reports and confirm th
 - Backup: readable backup outside the data folder, restore tested, update one machine first
 - Reports: Balance Sheet, Profit and Loss, Day Book and GST reports verified
 
-Need help applying these settings to your company? Send a WhatsApp message to +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
+Need help applying these settings to your company? Send a WhatsApp message to +91 98213 09060, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
   },
   {
     // CHANGE: 2026-12-24 — short companion news article for the new Tally Insights guide

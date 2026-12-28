@@ -5,7 +5,8 @@ import type { CelebrationItem } from './celebrations';
 // Instagram's public oEmbed endpoint; thumbnails were downloaded to public/celebrations/ because
 // Instagram CDN URLs expire. Dates were derived from each media ID's timestamp. Content is
 // ASCII-only and links out to the original post; contact details use the official site numbers
-// (not the retired number that appeared in some captions).
+// (not the retired number that appeared in some captions). CHANGE: 2026-12-28 — WhatsApp
+// number updated to the owner's official 9821309060 across all captions.
 export const INSTAGRAM_POSTS: CelebrationItem[] = [
   {
     slug: 'sarvadnya-infotech-now-live-on-instagram-and-facebook',
@@ -28,7 +29,7 @@ What you can expect from our page:
 You can also reach us through:
 
 - Phone: 022 49647959 / 49742200
-- WhatsApp: +91 93210 28664
+- WhatsApp: +91 98213 09060
 - Email: info@sarvadnyainfotech.com
 - Website: sarvadnyainfotech.com
 
@@ -65,7 +66,7 @@ Follow @sarvadnyainfotech so you do not miss an update, and tell us in the comme
 Connect with us for Tally solutions, HRMS and business automation:
 
 - Call: 022 49647959 / 49742200
-- WhatsApp: +91 93210 28664
+- WhatsApp: +91 98213 09060
 - Email: info@sarvadnyainfotech.com
 - Website: sarvadnyainfotech.com
 
@@ -105,7 +106,7 @@ What Docs by Ira handles:
 - Uploads without page counting
 - Ready-to-approve entries in TallyPrime, so you stay in control while AI does the paperwork
 
-The original Instagram post also carries a limited-time offer on the Unlimited Pack and the full contact details. View the original post for the current offer, or talk to our team for a free consultation on WhatsApp +91 93210 28664 or call 022 49647959 / 49742200.`,
+The original Instagram post also carries a limited-time offer on the Unlimited Pack and the full contact details. View the original post for the current offer, or talk to our team for a free consultation on WhatsApp +91 98213 09060 or call 022 49647959 / 49742200.`,
     mediaType: 'embed',
     coverImage: '/celebrations/instagram-docs-by-ira.jpg',
     embedUrl: 'https://www.instagram.com/p/Dg7EZb0tTtH/',
@@ -189,7 +190,7 @@ The good news: TallyPrime 7.2.1 now supports RCM self-invoicing directly - gener
 
 Do not wait until January. Comment "RCM" on the original reel or call us to upgrade and configure your TallyPrime 7.2.1 setup today.
 
-- WhatsApp: +91 93210 28664
+- WhatsApp: +91 98213 09060
 - Phone: 022 49647959 / 49742200
 - Email: info@sarvadnyainfotech.com
 - Website: sarvadnyainfotech.com`,
@@ -232,7 +233,7 @@ What you get on mobile:
 
 Make faster daily decisions without calling the office for updates. Comment "DEMO" on the original post or contact Sarvadnya Infotech LLP for a quick setup:
 
-- WhatsApp: +91 93210 28664
+- WhatsApp: +91 98213 09060
 - Phone: 022 49647959 / 49742200
 - Email: info@sarvadnyainfotech.com
 - Website: sarvadnyainfotech.com`,
@@ -274,7 +275,7 @@ Make faster daily decisions without calling the office for updates. Comment "DEM
 
 Save the original post so you have them handy, and share it with a teammate or fellow accountant who still reaches for the mouse. Which of these 3 do you use the most? Let us know in the comments.
 
-Need help with TallyPrime setup, upgrades or training? Reach out to Sarvadnya Infotech LLP on WhatsApp +91 93210 28664, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
+Need help with TallyPrime setup, upgrades or training? Reach out to Sarvadnya Infotech LLP on WhatsApp +91 98213 09060, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
     mediaType: 'embed',
     coverImage: '/celebrations/instagram-tally-shortcuts.jpg',
     embedUrl: 'https://www.instagram.com/p/DhNjqEqjC10/',
@@ -311,7 +312,7 @@ Need help with TallyPrime setup, upgrades or training? Reach out to Sarvadnya In
 - Tobacco Products Tax Support: built-in deemed taxable value and cess accuracy
 - Latest TDS FVU Format: smooth, compliant TDS file generation
 
-Want a hassle-free upgrade or TSS renewal? Let Sarvadnya Infotech LLP handle the setup for your team. Message us on WhatsApp +91 93210 28664, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
+Want a hassle-free upgrade or TSS renewal? Let Sarvadnya Infotech LLP handle the setup for your team. Message us on WhatsApp +91 98213 09060, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
     mediaType: 'embed',
     coverImage: '/celebrations/instagram-tallyprime-7-2.jpg',
     embedUrl: 'https://www.instagram.com/p/DhAtkuptDNA/',
@@ -348,7 +349,7 @@ Want a hassle-free upgrade or TSS renewal? Let Sarvadnya Infotech LLP handle the
 - Press Ctrl+A to save settings
 - Press E to Export - done
 
-Save the original reel for your next billing run and share it with your accounts team. Need TallyPrime licences, custom modules or support? Contact Sarvadnya Infotech LLP on WhatsApp +91 93210 28664, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
+Save the original reel for your next billing run and share it with your accounts team. Need TallyPrime licences, custom modules or support? Contact Sarvadnya Infotech LLP on WhatsApp +91 98213 09060, call 022 49647959 / 49742200 or email info@sarvadnyainfotech.com.`,
     mediaType: 'embed',
     coverImage: '/celebrations/instagram-export-invoice-pdf.jpg',
     embedUrl: 'https://www.instagram.com/reel/Dg-F8uttjud/',

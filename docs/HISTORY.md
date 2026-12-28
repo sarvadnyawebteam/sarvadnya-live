@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-28 — Contact "Visit our office" now shows Regd. Address (existing Vindhya Commercial Premises) + Curr. Address (Shop no: 10B, Kukreja Center, Plot No: 13, Sector 11, CBD Belapur, Navi Mumbai 400 614); official WhatsApp number moved to 9821309060 across app fallbacks/UI/email templates/seeds/six brochure PDFs/live settings+news+learning+celebrations; Christmas promo popup removed and the temporary `alwaysFirst` pin reverted to the normal randomised rotation](history/2026-12-28-contact-addresses-whatsapp-9821309060-christmas-popup-removed.md)
+
 - [2026-12-24 — New Tally Insights guide "TallyPrime Edit Log vs Regular TallyPrime" with MCA audit-trail explainer, 3 examples and TallyPrime Edit Log screenshots; short companion news article seeded live (27 news docs), Sara catalogue updated to 18 lessons; per-image markdown dimensions; checks and build green](history/2026-12-24-edit-log-vs-tallyprime.md)
 
 - [2026-12-24 — About Celebration Zone + Social Zone: first Tally award post from `sarvadnya award.jpg` with dedicated `/celebrations/<slug>` SEO pages, admin CRUD + chunked media uploads, 24h cache (long TTL only), sitemap entries; 9 owner-supplied Instagram posts added to the Social Zone (one-off oEmbed captions, downloaded local thumbnails, fully local detail rendering with original-post link, Tally on Mobile CTA; no runtime Instagram fetch); 2027 news/insights SEO pass adds `best-tally-settings-2027` article + lesson, 6 retitled news posts and 2027 keywords; live seeds + full revalidation green](history/2026-12-24-celebration-social-zone-2027-seo.md)

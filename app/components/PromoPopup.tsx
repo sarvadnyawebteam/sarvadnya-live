@@ -1,6 +1,8 @@
 'use client';
 
 // CHANGE: 2026-12-10 — replaces the single-image GreetingPopup with a rotating image carousel.
+// CHANGE: 2026-12-28 — back to the plain randomised rotation after the temporary Christmas
+// `alwaysFirst` pin was removed (see lib/promo-popup.ts).
 //
 // BEHAVIOUR (see lib/promo-popup.ts for every value):
 //   wait 7 s from landing -> open on this visit's shuffled first image -> auto-advance every 5 s ->
@@ -9,10 +11,8 @@
 //
 // WHY A SHUFFLE PLUS A LAST-SHOWN MEMORY: the owner did not want every visit to open on the same
 // banner, so the whole order is shuffled. The image the previous visit started on is stored and
-// skipped, so two consecutive visits never open on the same slide. Slides marked `alwaysFirst`
-// (currently the Christmas banner, owner 2026-12-23) are pinned ahead of the shuffle and always
-// open first; the last-shown skip then applies only to the unpinned rotation. Every page load is
-// a new visit and is scheduled normally — there is no cooldown (owner, 2026-12-10).
+// skipped, so two consecutive visits never open on the same slide. Every page load is a new visit
+// and is scheduled normally — there is no cooldown (owner, 2026-12-10).
 //
 // WHY images are `unoptimized`: the <head> preload script (buildPromoPreloadScript) requests the
 // raw public/ URL. next/image's optimizer would serve a /_next/image?... URL instead, so the
@@ -37,7 +37,6 @@ import {
   PROMO_SLIDE_MS,
   PROMO_START_GLOBAL,
   isPromoFileHref,
-  pinnedPromoIndexes,
   shufflePromoOrder,
 } from '@/lib/promo-popup';
 
@@ -46,7 +45,6 @@ import {
 const PROMO_TRANSITION_MS = 700;
 
 const slideCount = PROMO_IMAGES.length;
-const pinnedIndexes = pinnedPromoIndexes();
 
 const slideLinkClass =
   'absolute inset-0 block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white';
@@ -169,17 +167,14 @@ export default function PromoPopup() {
       if (onSkipPath(window.location.pathname)) return;
 
       // The <head> script picked (and preloaded) the first slide, so start on exactly that file.
-      // A pinned `alwaysFirst` slide leads every visit; otherwise fall back to the preload hint,
-      // or a random pick if the script was blocked or did not run.
+      // If the script was blocked or did not run, fall back to a random pick.
       const hint = Number(
         (window as unknown as Record<string, unknown>)[PROMO_START_GLOBAL],
       );
       const start =
-        pinnedIndexes.length > 0
-          ? pinnedIndexes[0]
-          : Number.isInteger(hint) && hint >= 0 && hint < slideCount
-            ? hint
-            : Math.floor(Math.random() * slideCount);
+        Number.isInteger(hint) && hint >= 0 && hint < slideCount
+          ? hint
+          : Math.floor(Math.random() * slideCount);
 
       try {
         window.localStorage.setItem(PROMO_LAST_KEY, PROMO_IMAGES[start]?.src ?? '');
@@ -191,7 +186,7 @@ export default function PromoPopup() {
       // A fresh open always starts unpaused (a stale hover flag from a previous mount must not
       // freeze the rotation on the next session).
       pausedRef.current = false;
-      setOrder(shufflePromoOrder(slideCount, start, Math.random, pinnedIndexes));
+      setOrder(shufflePromoOrder(slideCount, start));
       setActive(0);
       setManual(false);
       setCloseEpoch(0);

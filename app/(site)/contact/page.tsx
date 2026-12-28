@@ -118,9 +118,9 @@ export default function ContactPage() {
   };
 
   const supportPhone = settings?.support_phone || process.env.NEXT_PUBLIC_SUPPORT_PHONE || "9821309060";
-  // CHANGE: 2026-11-30 — official WhatsApp number is independent of the support
-  // mobile: 9321028664. Never fall back to supportPhone here.
-  const whatsappPhone = settings?.whatsapp_phone || '9321028664';
+  // CHANGE: 2026-12-28 — owner moved the official WhatsApp number to 9821309060
+  // (same digits as the support mobile; setting remains independent).
+  const whatsappPhone = settings?.whatsapp_phone || '9821309060';
   // CHANGE: 2026-11-30 — wa.me needs the country code; the stored value is 10 digits.
   const whatsappDigits = whatsappPhone.replace(/\D/g, '');
   const whatsappUrl = `https://wa.me/${whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits}`;
@@ -171,7 +171,7 @@ export default function ContactPage() {
       <section className="bg-[#045A57] text-white">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-6 sm:px-6 md:grid-cols-3 md:gap-6 md:py-8">
           {/* CHANGE: 2026-08-26 — Call Us now shows the office landline (022-49742200 / 49647959) plus the 9821309060
-              support mobile below it. WhatsApp number (whatsappPhone) left unchanged. */}
+              support mobile below it. CHANGE: 2026-12-28 — WhatsApp number is now 9821309060 too. */}
           {/* CHANGE: 2026-12-16 — display landline with India country code (+91) per contact-page copy update. */}
           {/* CHANGE: 2026-12-21 — numbers stack on narrow screens so the band never overflows at 360px. */}
           <a href="tel:+912249742200" className="group flex min-w-0 items-start gap-3.5">
@@ -430,10 +430,24 @@ export default function ContactPage() {
                 <MapPin className="w-4 h-4" />
                 Our Location
               </div>
-              <h2 className="mb-2 font-playfair text-2xl font-semibold">Visit our office</h2>
-              <p className="break-words text-sm font-medium leading-relaxed text-white/75">
-                {settings?.office_address || "73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra"}
-              </p>
+              <h2 className="mb-3 font-playfair text-2xl font-semibold">Visit our office</h2>
+              {/* CHANGE: 2026-12-28 — show both addresses like the email signature: the
+                  existing Vindhya Commercial Premises address as Regd. Address and the
+                  current Kukreja Center office as Curr. Address (owner request). */}
+              <div className="space-y-4">
+                <div>
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Regd. Address</div>
+                  <p className="break-words text-sm font-medium leading-relaxed text-white/75">
+                    {settings?.office_address || "73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra"}
+                  </p>
+                </div>
+                <div>
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Curr. Address</div>
+                  <p className="break-words text-sm font-medium leading-relaxed text-white/75">
+                    Shop no: 10B, Kukreja Center, Plot No:13, Sector 11, CBD Belapur, Navi Mumbai 400 614
+                  </p>
+                </div>
+              </div>
               <div className="mt-5 grid gap-2 text-sm">
                 <a href="tel:+912249742200" className="inline-flex min-h-9 items-center gap-2 font-semibold text-white/90 transition-colors hover:text-white">
                   <Phone className="h-4 w-4 shrink-0 text-white/60" />

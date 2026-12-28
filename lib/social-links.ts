@@ -44,9 +44,9 @@ function whatsappUrl(value: unknown): string {
  * opened offline from a local file.
  */
 export const SOCIAL_LINK_FALLBACKS: Readonly<SocialLinks> = Object.freeze({
-  // CHANGE: 2026-11-30 — official WhatsApp number per owner; the snapshot above now
-  // carries 9321028664, this literal is only the last-resort fallback.
-  whatsapp: whatsappUrl(STATIC_SITE_SETTINGS.whatsapp_phone) || 'https://wa.me/919321028664',
+  // CHANGE: 2026-12-28 — official WhatsApp number per owner; the snapshot above now
+  // carries 9821309060, this literal is only the last-resort fallback.
+  whatsapp: whatsappUrl(STATIC_SITE_SETTINGS.whatsapp_phone) || 'https://wa.me/919821309060',
   linkedin: safeUrl(STATIC_SITE_SETTINGS.linkedin_url),
   instagram: safeUrl(STATIC_SITE_SETTINGS.instagram_url),
   // CHANGE: 2026-11-30 — owner supplied the correct company page, so the 2026-11-20
