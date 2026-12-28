@@ -14,8 +14,13 @@ signature (2026-11-25):
 | **Regd. Address** | Existing `settings.office_address` / canonical fallback: `73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra` |
 | **Curr. Address** | `Shop no: 10B, Kukreja Center, Plot No:13, Sector 11, CBD Belapur, Navi Mumbai 400 614` |
 
-The map, phone/email links and the rest of the contact page are unchanged. Only the
-"Visit our office" block was edited (the owner said "visit our office in contact").
+The map and the rest of the contact page are unchanged. Only the "Visit our office"
+block was edited (the owner said "visit our office in contact").
+
+**Follow-up (same day):** owner asked to put **Curr. Address on top**, **Regd. Address
+below**, and remove the phone/email links from the "Our Location" card while keeping
+them elsewhere (they remain in the contact band at the top of the page). The card now
+shows Curr. Address first, Regd. Address second, then the map.
 
 ## 2. WhatsApp number moved to `9821309060`
 

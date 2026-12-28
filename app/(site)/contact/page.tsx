@@ -431,32 +431,23 @@ export default function ContactPage() {
                 Our Location
               </div>
               <h2 className="mb-3 font-playfair text-2xl font-semibold">Visit our office</h2>
-              {/* CHANGE: 2026-12-28 — show both addresses like the email signature: the
-                  existing Vindhya Commercial Premises address as Regd. Address and the
-                  current Kukreja Center office as Curr. Address (owner request). */}
+              {/* CHANGE: 2026-12-28 — show both addresses like the email signature, current
+                  office first then registered address. CHANGE: 2026-12-28 (follow-up) — owner:
+                  "curr address in top, regd address bottom and remove contact and email from
+                  our location section, keep elsewhere"; phone/email stay in the contact band. */}
               <div className="space-y-4">
-                <div>
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Regd. Address</div>
-                  <p className="break-words text-sm font-medium leading-relaxed text-white/75">
-                    {settings?.office_address || "73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra"}
-                  </p>
-                </div>
                 <div>
                   <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Curr. Address</div>
                   <p className="break-words text-sm font-medium leading-relaxed text-white/75">
                     Shop no: 10B, Kukreja Center, Plot No:13, Sector 11, CBD Belapur, Navi Mumbai 400 614
                   </p>
                 </div>
-              </div>
-              <div className="mt-5 grid gap-2 text-sm">
-                <a href="tel:+912249742200" className="inline-flex min-h-9 items-center gap-2 font-semibold text-white/90 transition-colors hover:text-white">
-                  <Phone className="h-4 w-4 shrink-0 text-white/60" />
-                  <span>+91 22-49742200 / +91 22-49647959</span>
-                </a>
-                <a href={`mailto:${supportEmail}`} className="inline-flex min-h-9 items-center gap-2 break-all font-semibold text-white/90 transition-colors hover:text-white">
-                  <Mail className="h-4 w-4 shrink-0 text-white/60" />
-                  <span>{supportEmail}</span>
-                </a>
+                <div>
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Regd. Address</div>
+                  <p className="break-words text-sm font-medium leading-relaxed text-white/75">
+                    {settings?.office_address || "73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra"}
+                  </p>
+                </div>
               </div>
               <div className="relative mt-5 h-52 overflow-hidden rounded-2xl border border-white/10 bg-slate-100 sm:h-64">
                 <iframe
