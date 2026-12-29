@@ -37,13 +37,29 @@ Scope: this file indexes the pages that are public and intended for indexing. Ch
 
 ## Catalogue
 
-- [Industry modules](https://sarvadnyainfotech.com/modules): TallyPrime modules for specific industries and workflows.
+- [Industry modules](https://sarvadnyainfotech.com/modules): TallyPrime modules for CFA, transport, container handling, housing societies, garment retail and agent commissions.
 - [Tally add-ons](https://sarvadnyainfotech.com/addons): curated Tally TDL add-ons.
 - [Tally Shop](https://sarvadnyainfotech.com/shop): the full catalogue of ready-made TDL add-ons, importers, boosters and modules. Every item is a quote request, not an online purchase.
 - [HRMS](https://sarvadnyainfotech.com/hrms): HR and payroll self-service for TallyPrime users.
 - [Capabilities](https://sarvadnyainfotech.com/capabilities): what our team implements and supports.
 - [Do More with Tally](https://sarvadnyainfotech.com/do-more): extend a TallyPrime installation beyond accounting.
 - [Find a solution](https://sarvadnyainfotech.com/find-solution): pick a solution by business problem.
+
+## Customized modules
+
+- [Container Handling Module](https://sarvadnyainfotech.com/modules/container-handling): one software for container log sheets and accounting inside TallyPrime. Record container movements, auto-bill selected unbilled log sheets, get a one-screen movement report, export complete details in PDF or Excel, raise e-invoices inside Tally, and edit any log sheet before final billing.
+- [CFA Module](https://sarvadnyainfotech.com/modules/cf-agencies): job creation manually or from Excel, expenses and income linked to jobs, sales and reimbursable bills with auto-fetched expense amounts, GST-compliant e-invoices in your own CFA format, flexible invoice formats (local multi-currency, local foreign currency, export foreign currency, export/SEZ with LUT/Bond details), Tax Invoice / Debit Note / Credit Note printing with job details, booked vs billed tracking and one-click job profitability.
+- [Transport Module](https://sarvadnyainfotech.com/modules/logistics-transport): one software for LR entry, transport billing and final accounting. Add LR details in TallyPrime, print the LR when needed, see all LR entries on one screen, bill one or many LRs in a single click, print a ready transport bill in seconds, e-invoice where applicable, and change any LR entry before final billing.
+- [Housing Society Module](https://sarvadnyainfotech.com/modules/housing-societies): member personal, share, mortgage and nomination details in one place, quick monthly or quarterly maintenance bills, accurate interest tracking on pending payments, bulk bill print or email with interest, due amount and last receipt details, billing transfer to a new member while stopping the old bill, and audit-ready reports such as Form I and Form J from Tally.
+- [Garment & Footwear Module](https://sarvadnyainfotech.com/modules/garment-retail): ready garments in multiple colour and size combinations without manual stock-item creation. Set standard cost, selling price, GST details, colour and size in one step, bill one piece or multiple combinations, use bulk purchase entry, and see what is falling short in the ready stock report.
+- [SalesMan / Agent Commission Module](https://sarvadnyainfotech.com/modules/sales-commission): commission and incentives broker-wise or stock item-wise, flexible calculation base per sale, agent services billing tracking, auto-entry for commission with TDS deduction, accurate commission and incentive reports, and agent-wise sales, commission and outstanding payment reports.
+
+## Quick answers for buyers
+
+- Do the customized modules work inside TallyPrime? Yes. All six modules run inside TallyPrime, so billing, reports, e-invoicing and regular accounting stay in one software.
+- Which modules are the current sales focus? CFA, Transport, Container Handling and Housing Society, alongside Garment & Footwear and SalesMan / Agent Commission.
+- How do I book a demo? Call or WhatsApp +91 98213 09060, email info@sarvadnyainfotech.com, or use https://sarvadnyainfotech.com/contact. A free demo is available at your convenience.
+- Where can I see pricing? Each module page shows its TDL licence price where published, or says "On request"; installation, setup and operator training are handled by our team.
 
 ## Free reference content
 

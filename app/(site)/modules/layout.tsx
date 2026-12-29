@@ -12,7 +12,7 @@ import { seoMetadata } from "@/lib/seo";
 export const metadata = seoMetadata({
   title: "Find TallyPrime Industry Modules",
   description:
-    "Ready-made TallyPrime modules for CFA, transport, container handling, societies, agents and garments — with a free demo.",
+    "TallyPrime modules for CFA, transport, container handling, housing societies, garments and agents — with a free demo.",
   path: "/modules",
   keywords: [
     "tally modules",
@@ -22,6 +22,10 @@ export const metadata = seoMetadata({
     "tally customization",
     "tally add ons",
     "tallyprime addons",
+    "cfa module tally",
+    "transport module tally",
+    "container handling module tally",
+    "housing society billing tally",
   ],
 });
 

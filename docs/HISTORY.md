@@ -19,6 +19,10 @@
 
 ### 2026-12
 
+- [2026-12-29 — Module FAQ + AEO / question-answering pass: expanded all six module FAQs to 9-11 direct answers, added HowTo JSON-LD from visible steps, #faq anchor and labelled FAQ heading, module entries + quick answers in llms.txt, answer-first homepage module FAQ, AEO guards in check:modules; typecheck/checks/deterministic suites pass, test:all stops only at deployed-site sara-test 503](history/2026-12-29-module-faq-aeo-answer-engine.md)
+
+- [2026-12-29 — Customized module pages refreshed with owner's updated JFM benefit copy: Container Handling, CFA, Housing Society, Transport, Garment and Broker/Agent rewritten in simpler sales-led language with echoed benefits, new CTA copy, updated SEO metadata/keywords, synced seed modules, Sara catalogue/fallback answers and `/shop?group=module` entries](history/2026-12-29-module-benefits-sales-copy-refresh.md)
+
 - [2026-12-28 — Contact "Visit our office" now shows Regd. Address (existing Vindhya Commercial Premises) + Curr. Address (Shop no: 10B, Kukreja Center, Plot No: 13, Sector 11, CBD Belapur, Navi Mumbai 400 614); official WhatsApp number moved to 9821309060 across app fallbacks/UI/email templates/seeds/six brochure PDFs/live settings+news+learning+celebrations; Christmas promo popup removed and the temporary `alwaysFirst` pin reverted to the normal randomised rotation](history/2026-12-28-contact-addresses-whatsapp-9821309060-christmas-popup-removed.md)
 
 - [2026-12-24 — New Tally Insights guide "TallyPrime Edit Log vs Regular TallyPrime" with MCA audit-trail explainer, 3 examples and TallyPrime Edit Log screenshots; short companion news article seeded live (27 news docs), Sara catalogue updated to 18 lessons; per-image markdown dimensions; checks and build green](history/2026-12-24-edit-log-vs-tallyprime.md)

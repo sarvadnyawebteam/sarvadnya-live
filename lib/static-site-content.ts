@@ -217,8 +217,10 @@ export const STATIC_HOME_FAQ: { question: string; answer: string; category: stri
         category: 'Products',
     },
     {
+        // CHANGE: 2026-12-29 — AEO: answer-first copy naming the six customized modules and
+        // the one-software outcome, matching the refreshed module landing pages.
         question: 'Do you offer customized Tally modules for specific industries?',
-        answer: 'Absolutely. We specialize in building custom Tally modules for industries like C&F, Transport, Society Management, Garment, and Sales. These modules integrate seamlessly with TallyPrime to automate your unique workflows, generate industry-specific reports, and reduce manual data entry.',
+        answer: 'Yes. We offer ready-to-run customized TallyPrime modules for CFA agencies, transport businesses, container handling, housing societies, garment and footwear retail, and sales agents or brokers. Each module runs inside TallyPrime, so billing, reports, e-invoicing and accounting stay in one software. Book a free demo to see the module on your workflow.',
         category: 'Products',
     },
     {

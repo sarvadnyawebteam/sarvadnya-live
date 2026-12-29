@@ -49,9 +49,9 @@ export default function ModulesPageClient({ modules }: { modules: Module[] }) {
             Ready-to-run industry modules
           </h1>
           <p className="mx-auto mt-4 max-w-3xl text-sm font-medium leading-relaxed text-[#E5F4F4] sm:text-lg">
-            Why start from scratch? We have already designed and tested the exact features your
-            business needs. Plug in our pre-built modules and turn Tally into a complete system that
-            handles your daily operations from day one.
+            Built for CFA agencies, transporters, container handlers, housing societies, garment
+            retailers and agent-led sales teams. Plug in a ready module and run billing, reports,
+            e-invoicing and accounting together inside TallyPrime — from day one.
           </p>
         </div>
       </section>

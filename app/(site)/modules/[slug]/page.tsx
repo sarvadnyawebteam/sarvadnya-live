@@ -31,7 +31,7 @@ import TransportSimulator from "../../../components/modules/TransportSimulator";
 import { getModules } from "@/lib/mongodb-utils";
 import { detailFromModule, getModuleDetail, type ModuleDetail } from "@/lib/module-details";
 import { hasEmbeddableVideo, moduleHref, type Module } from "@/lib/modules";
-import { breadcrumbJsonLd, faqPageJsonLd, seoMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqPageJsonLd, howToJsonLd, seoMetadata } from "@/lib/seo";
 
 /**
  * CHANGE: 2026-11-02 — every module now has its own page at /modules/<id>.
@@ -164,6 +164,17 @@ export default async function ModuleDetailPage({
     { name: detail.title, path: `/modules/${detail.id}` },
   ]);
   const faqLd = detail.faqs?.length ? faqPageJsonLd(detail.faqs) : null;
+  // CHANGE: 2026-12-29 — AEO: HowTo schema from the same visible three-step flow the page
+  // renders below, so answer engines can quote the workflow without inventing steps.
+  const howToLd =
+    detail.steps && detail.steps.length >= 2
+      ? howToJsonLd({
+          name: `How ${detail.title} works`,
+          description: detail.heroLead,
+          steps: detail.steps.map((step) => `${step.title}: ${step.body}`),
+          path: `/modules/${detail.id}`,
+        })
+      : null;
 
   const hasVideo = hasEmbeddableVideo(detail.videoUrl);
   const videoCopy = detail.videoCopy ?? {
@@ -188,7 +199,9 @@ export default async function ModuleDetailPage({
     <div className="min-h-screen bg-white text-slate-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumb, ...(faqLd ? [faqLd] : [])]) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([breadcrumb, ...(faqLd ? [faqLd] : []), ...(howToLd ? [howToLd] : [])]),
+        }}
       />
 
       {/* Hero — the module's own image is the background.
@@ -763,17 +776,21 @@ export default async function ModuleDetailPage({
         </div>
       </section>
 
-      {/* FAQs */}
+      {/* FAQs — CHANGE: 2026-12-29 — AEO: explicit #faq anchor, labelled FAQ heading and
+          answer-first intro; the visible list is the same array that feeds FAQPage JSON-LD. */}
       {detail.faqs && detail.faqs.length > 0 && (
-        <section className="border-b-2 border-[#033B38] bg-white px-5 py-12 sm:px-6 sm:py-14">
+        <section id="faq" aria-labelledby="module-faq-heading" className="border-b-2 border-[#033B38] bg-white px-5 py-12 scroll-mt-32 sm:px-6 sm:py-14">
           <div className="mx-auto max-w-4xl">
             <div className="text-center">
               <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#006569]">
-                Common questions
+                FAQ · Quick answers
               </p>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-[#033B38] sm:text-3xl">
-                Before you book the demo
+              <h2 id="module-faq-heading" className="mt-2 text-2xl font-black tracking-tight text-[#033B38] sm:text-3xl">
+                Frequently asked questions
               </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm font-medium leading-relaxed text-slate-600">
+                Direct answers to the questions buyers ask before booking a demo.
+              </p>
             </div>
 
             <div className="mt-8 space-y-3">

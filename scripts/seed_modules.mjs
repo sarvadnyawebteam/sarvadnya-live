@@ -5,30 +5,39 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// CHANGE: 2026-12-29 — benefit-led module copy synced with lib/module-details.ts
+// (simpler sales language + JFM focus benefits for CFA, Transport, Container Handling,
+// Housing Society, Garment and SalesMan / Agent).
 const modules = [
   {
     id: "cf-agencies",
     title: "CFA Module",
-    shortDescription: "Job billing and reimbursables for CFA agencies — all inside Tally.",
-    fullDescription: "Clearing & forwarding means many jobs, expenses, and bills — and reimbursables get missed. This module keeps every job's expenses and income connected in Tally. Reimbursable amounts auto-fill when you bill — no digging through files. Print CFA-format invoices with QR / IRN, bill in multiple currencies, and close jobs once done. Billing and books stay in one place.",
+    shortDescription: "Job billing, reimbursables and multi-currency CFA invoices in Tally.",
+    fullDescription: "Clearing and forwarding means many jobs, many expenses and bills that must match. This module keeps job creation, expenses, income, billing and accounting in one place — TallyPrime. Create jobs manually or import them from Excel with all details. Connect expenses and income to the job, auto-fetch expenses with amounts into sales or reimbursable bills, and track expenses booked vs billed so corrections happen before the final bill. Choose the invoice format you need — local multi-currency, local in foreign currency, export in foreign currency, or export/SEZ with LUT/Bond details. Print Tax Invoice, Debit Note or Credit Note with selected job details, get GST-compliant e-invoices in your own CFA format, and check profitability of one job or all jobs in a single click.",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     // CHANGE: 2026-10-31 — real PDF brochure (owner replaced the old image brochures).
     brochureUrl: "/brochures/cfa-module-brochure.pdf",
     image: "/assets/images/1586528116311-ad8dd3c8310d.jpg",
     features: [
-      "Create jobs with all documentation details — no more scattered files",
-      "Import jobs from Excel so you never retype anything",
-      "Reimbursable expenses auto-filled when you bill — nothing gets missed",
-      "Print CFA-format invoices with QR code & IRN",
-      "Multi-currency invoices for forwarding agencies, exchange rate included",
-      "Close single or multiple jobs after final billing",
-      "Job-wise profitability and open/closed job reports"
+      "Create jobs with full details manually or import them from Excel",
+      "Connect expenses and income to every job",
+      "Make sales or reimbursable bills with auto-fetched expenses and amounts",
+      "GST-compliant e-invoice in your own CFA format",
+      "Choose the invoice format: local multi-currency, local foreign currency, export foreign currency, or export/SEZ with LUT/Bond details",
+      "Print Tax Invoice, Debit Note and Credit Note with selected job details",
+      "Analyze profitability of one job or all jobs in a single click",
+      "Track expenses booked vs billed and correct them before the final bill",
+      "Close single or multiple jobs after final billing"
     ],
     benefits: [
-      "One software for billing and accounting — no double work",
-      "Never miss reimbursable charges again — paid vs billed always matches",
-      "See which jobs actually make money with the ready-made profitability report",
-      "E-invoices generated free by Tally itself"
+      "One software for job billing and accounting — no double work",
+      "Easy job creation — enter details manually or import from Excel",
+      "Expenses and income stay connected to the job",
+      "Reimbursable bills auto-fetch expenses with amounts — nothing gets missed",
+      "GST-compliant e-invoice in your own CFA format",
+      "Choose the invoice format that fits — local, multi-currency, foreign currency or export/SEZ with LUT/Bond",
+      "Print Tax Invoice, Debit Note or Credit Note with selected job details",
+      "See job profitability in one click and fix booked vs billed before final billing"
     ],
     pricing: [
       { label: "CFA Module", price: "Rs. 25,000/-" }
@@ -38,25 +47,30 @@ const modules = [
   {
     id: "housing-societies",
     title: "Housing Society Module",
-    shortDescription: "Auto maintenance bills and interest for 70+ member societies.",
-    fullDescription: "If your society has 70+ members, maintenance bills and interest take forever each month. Set each member's charges once, and the module generates bills and interest vouchers itself — monthly, quarterly, or your cycle. Bills print with outstanding and interest details, late-payment interest is auto-calculated, and GST is handled per the Society Act. You stop doing the math.",
+    shortDescription: "Member records, maintenance billing, interest and audit reports in Tally.",
+    fullDescription: "Housing society work means member records, recurring bills and interest calculations every month. This module keeps all of it inside TallyPrime. Maintain each member's personal, share, mortgage and nomination details in one place. Generate monthly or quarterly maintenance bills quickly, track interest due on pending payments with high accuracy, and bulk print or email bills directly from Tally with interest, due amount and last receipt details. When a flat changes hands, shift billing to the new member and stop the old member's bill easily. Get audit-ready reports such as Form I and Form J from Tally itself, with GST handled as per the Society Act.",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     brochureUrl: "/brochures/housing-society-module-brochure.pdf",
     image: "/housing society.png",
     features: [
-      "Set each member's maintenance charges once — bills generate themselves",
-      "Auto bill generation monthly, quarterly, or your custom cycle",
-      "Interest on delayed payments calculated automatically",
-      "Print bills with outstanding & interest details (with or without receipt)",
-      "Share, nomination & mortgage details kept in one place",
-      "Bulk email maintenance bills to all members",
-      "Registers for members, share, nomination, lien & mortgage — ready when needed"
+      "Keep members' personal, share, mortgage and nomination details in one place",
+      "Track interest due on pending payments anytime with high accuracy",
+      "Quick monthly or quarterly maintenance bill generation",
+      "Bulk print or email bills directly from Tally with interest, due amount and last receipt details",
+      "Shift billing to a new member while stopping the old member's bill",
+      "Get audit-ready reports such as Form I and Form J from Tally itself",
+      "Print bills with outstanding and interest details (with or without receipt)",
+      "GST compliant as per the Society Act"
     ],
     benefits: [
-      "Built for societies with 70+ members",
+      "All member details — personal, share, mortgage and nomination — in one place",
+      "Interest due on pending payments is easy to track and highly accurate",
+      "Monthly or quarterly maintenance bills are ready in quick steps",
+      "Bulk print or email bills with interest, due amount and last receipt details",
+      "Shift billing to the new member and stop the old member's bill easily",
+      "Get audit-ready reports like Form I and Form J from Tally itself",
       "No more manual billing and interest maths every month",
-      "Surrendered / transferred members stop getting billed automatically",
-      "GST compliant as per the Society Act"
+      "GST compliant as per the Society Act; billing stops for transferred flats"
     ],
     pricing: [
       { label: "Housing Society Module (implementation charges extra)", price: "Rs. 18,000/-" }
@@ -66,24 +80,31 @@ const modules = [
   {
     id: "sales-commission",
     title: "SalesMan / Agent Module",
-    shortDescription: "Broker commission and rate difference tracking in Tally.",
-    fullDescription: "Selling through agents means month-end chaos — commission, rate differences, and who's been paid. This module keeps it in Tally. Set commission at item or broker level, pick the agent in any sale, and commission calculates on your rate only. Tag amounts as paid when settled, and pull broker-wise reports anytime. Your agents see exactly what they're owed.",
+    shortDescription: "Broker and agent commission, incentives, TDS and settlement in Tally.",
+    fullDescription: "If agents, salesmen or brokers help sell your products or services, this module keeps their sales and payouts clear inside TallyPrime. Keep agent sales details with highly configurable commission and incentive rules — set them broker-wise or stock item-wise, and choose the calculation base for each sale. Track agent services billing through you, keep rate differences separate, and auto-post commission entries with TDS deduction. Get accurate commission and incentive reports, plus ready reports for every agent or salesman covering sales, commission and outstanding payment.",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     brochureUrl: "/brochures/salesman-agent-module-brochure.pdf",
     image: "/assets/images/1554224155-6726b3ff858f.jpg",
     features: [
-      "Set commission for each broker or stock item — quantity or percentage based",
-      "Pick any agent in a sale or purchase; change rates right in the bill",
-      "Rate difference tracked separately — invoice shows RD + your rate",
-      "Commission calculated on your rate only, not on RD (excl. tax)",
-      "Mark RD & commission as paid when settled",
-      "Broker-wise commission, RD and receivable/payable reports"
+      "Useful for businesses with agents, salesmen or brokers selling products or services",
+      "Keep agent sales details with highly configurable commission and incentive rules",
+      "Configure commission or incentive broker-wise or stock item-wise",
+      "Track agent services and billing routed through you",
+      "Choose the commission or incentive calculation base for each sale",
+      "Auto-entry for commission with TDS deduction",
+      "Get commission and incentive reports with high accuracy",
+      "Ready reports for each agent — sales, commission and outstanding payment",
+      "Rate difference tracked separately; commission never calculated on RD or taxes"
     ],
     benefits: [
-      "No more month-end commission arguments",
-      "Agents always know exactly what they're owed",
-      "Paid vs unpaid RD and commission stays clear",
-      "Works for any industry that sells through salesmen or agents"
+      "Built for businesses that sell through agents, salesmen or brokers",
+      "Keep every agent's sales details with flexible commission and incentive rules",
+      "Configure commission or incentive broker-wise or stock item-wise",
+      "Choose the calculation base that fits each sale",
+      "Auto-post commission entries with TDS deduction",
+      "Get commission and incentive reports with high accuracy",
+      "See agent-wise sales, commission and outstanding payment in ready reports",
+      "No more month-end commission arguments or manual calculations"
     ],
     pricing: [
       { label: "SalesMan / Agent Module", price: "Rs. 4,500/-" }
@@ -93,24 +114,30 @@ const modules = [
   {
     id: "logistics-transport",
     title: "Transport Module",
-    shortDescription: "Create, track and bill lorry receipts from Tally.",
-    fullDescription: "Transport businesses live on LRs. This module lets you create LRs with all details, see every LR on one page, and auto-create invoices from unbilled ones. Bill one LR or many in a single invoice, print with LR details, and export the annexure. Billing runs off the LR itself, so errors go down and nothing sits unbilled.",
+    shortDescription: "LR entry, transport billing and accounting inside TallyPrime.",
+    fullDescription: "Transport work moves fast, so billing should not slow it down. This module keeps LR entry, transport billing and final accounting in one software — TallyPrime. Add LR details as they happen, print the LR whenever needed, and see every LR entry with required details on one screen. Select a single LR or multiple LRs and bill them in one click. The transport bill print format is ready in seconds, e-invoicing is easy because the plug-in works inside Tally itself, and you can change any LR entry before final billing.",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     brochureUrl: "/brochures/transport-module-brochure.pdf",
     image: "/assets/images/1519003722824-194d4455a60c.jpg",
     features: [
-      "Create LRs (lorry receipts) with all required details — own or hired vehicles",
-      "See every LR on a single page",
-      "Auto-create invoices from unbilled LRs",
-      "Bill single or multiple LRs in one invoice",
-      "Print invoices with LR details and export the annexure",
+      "Add LR entry details directly in TallyPrime",
+      "Print the LR from Tally whenever needed",
+      "One-screen report of all LR entries with required details",
+      "Single-click billing for a single LR or multiple LRs",
+      "Ready transport bill print format in a matter of seconds",
+      "Easy e-invoicing where applicable — the plug-in works inside Tally itself",
+      "Change details in any LR entry before final billing",
       "LR report shows billing status and bill number"
     ],
     benefits: [
-      "Billing driven by the LR itself — fewer manual mistakes",
-      "No more hunting for which LR is billed",
-      "One invoice can cover many LRs",
-      "Can be customized further to fit how you work"
+      "One software for LR entry, transport billing and final accounting",
+      "Just keep adding LR entry details in Tally — no separate register",
+      "See all LR entries with required details on one screen",
+      "Bill a single LR or multiple LRs in a single click",
+      "Get a ready transport bill print format in seconds",
+      "Easy e-invoicing inside Tally, where applicable",
+      "Full flexibility to change any LR entry before final billing",
+      "Nothing unbilled slips through — LR status is always clear"
     ],
     pricing: [
       { label: "Transport Module", price: "TBD" }
@@ -120,25 +147,31 @@ const modules = [
   {
     id: "container-handling",
     title: "Container Handling Module",
-    shortDescription: "Log sheet billing for container handling firms.",
-    fullDescription: "In container handling, log sheets pile up and billing gets messy. Create log sheets with container and vehicle details, pick the ones to bill — one party or several — and print the bill with annexure. The unbilled log sheet report shows exactly what's pending, so nothing goes unpaid.",
+    shortDescription: "Container log sheet billing, reports and e-invoicing in TallyPrime.",
+    fullDescription: "Container handling runs on movement details and quick billing. This module keeps both inside TallyPrime: add container movements as they happen, pick the unbilled log sheets you want to bill, and generate invoices automatically. See every movement on one screen, get complete details in PDF or Excel, change any log sheet before final billing, and raise e-invoices easily because the plug-in works inside Tally itself. Log sheet handling and accounting stay in one software.",
     videoUrl: "https://youtu.be/YqqtzzDL6o8",
     // CHANGE: 2026-10-31 — replaced the old space-and-typo filename with the clean PDF.
     brochureUrl: "/brochures/container-handling-module-brochure.pdf",
     image: "/contaner-mgt.jpg",
     features: [
-      "Create log sheets with container & vehicle details",
-      "Bill selected log sheets — bulk or single, party-wise",
-      "Print bills with annexure",
-      "Print or export the annexure alone",
-      "All log sheets report",
-      "Unbilled log sheets report — see exactly what's pending billing"
+      "Record container movement details directly in TallyPrime",
+      "One-screen report of all container movements with required details",
+      "Auto-bill selected unbilled log sheets — single party or bulk",
+      "Get complete log sheet and billing details in PDF or Excel",
+      "Easy e-invoicing inside Tally — the plug-in works with Tally itself",
+      "Change details in any log sheet before final billing",
+      "Print bills with annexure, or print/export the annexure alone",
+      "Unbilled log sheet report shows exactly what is pending billing"
     ],
     benefits: [
-      "Every log sheet gets billed — nothing slips",
-      "Bulk or single invoicing, whichever suits the day",
-      "Annexure printing and export built in",
-      "Track container handling activity from one place"
+      "One software for container log sheets and accounting — no double entry",
+      "Just keep adding container movement details in Tally",
+      "See every container movement with required details on one screen",
+      "Auto-bill the unbilled log sheets you select — no manual invoice typing",
+      "Get complete details in PDF or Excel whenever you need them",
+      "E-invoicing made easy because the module runs inside Tally itself",
+      "Full flexibility to edit any log sheet before final billing",
+      "Every log sheet gets billed — nothing slips through"
     ],
     pricing: [
       { label: "Container Handling Module (invoice format not included)", price: "Rs. 18,000/-" }
@@ -148,23 +181,30 @@ const modules = [
   {
     id: "garment-retail",
     title: "Garment / Footwear Sales Module",
-    shortDescription: "Color and size stock tracking for garment and footwear sellers.",
-    fullDescription: "In garments and footwear, one design comes in many colors and sizes — stock becomes a headache. This module creates items as you enter purchases or sales, tracks by color and size, and keeps billing fast. Invoices print with color and size columns for more items per page, and the closing stock report shows exactly what's left.",
+    shortDescription: "Colour and size garment billing, bulk purchase and stock reports in Tally.",
+    fullDescription: "Ready garments come in many colours and sizes, and creating each stock item by hand slows everything down. This module makes it simple. Configure standard cost, selling price, GST details, colour and size in one simple step — no need to create each stock item manually. Bill selected items with colour and size, whether one piece or multiple combinations. Bulk purchase entry saves huge time and reduces manual errors, and the ready stock report by colour and size shows what is falling short so you can order in no time.",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     brochureUrl: "/brochures/garment-footwear-module-brochure.pdf",
     image: "/assets/images/1523381210434-271e8be1f52b.jpg",
     features: [
-      "Items created automatically during purchase & sales entry",
-      "Track every item by color and size",
-      "Fast billing and purchase entry, even with many variations",
-      "Invoice print with color & size columns — more items per page",
-      "Closing stock report by color and size"
+      "Handle ready garments with multiple colour and size combinations",
+      "No need to create each stock item manually with GST details and pricing",
+      "Set standard cost, selling price, GST details, colour and size in one simple step",
+      "Bill selected items with colour and size — one piece or multiple combinations",
+      "Bulk purchase entry saves time and reduces manual errors",
+      "Ready stock report with colour and size details shows what is falling short",
+      "Invoice print with colour and size columns — more items per page",
+      "Items created automatically during purchase and sales entry"
     ],
     benefits: [
-      "No more creating items by hand before you can bill",
-      "Know exactly what's in stock, in which color & size",
-      "Billing stays quick even with lots of variations",
-      "Buy smarter — a clear picture of what actually sells"
+      "Handle ready garments with multiple colour and size combinations easily",
+      "Skip creating each stock item manually with GST details and pricing",
+      "Configure standard cost, selling price, GST, colour and size in one simple step",
+      "Bill one piece or multi-size combinations with ease",
+      "Bulk purchase entry saves huge time and manual errors",
+      "Ready stock report by colour and size shows what is falling short",
+      "Order only what is short — reorder in no time",
+      "Billing stays quick even with lots of variations"
     ],
     pricing: [
       { label: "Garment / Footwear Sales Module", price: "Rs. 15,000/-" }

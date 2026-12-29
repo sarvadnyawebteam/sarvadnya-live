@@ -190,12 +190,66 @@ for (const module of EXPECTED) {
     `${module.id}: metaDescription ${description.length} <= 122 chars`,
     description.length > 0 && description.length <= 122,
   );
+
+  // ── 9b. AEO / question answering ───────────────────────────────────────────────────────────
+  // CHANGE: 2026-12-29 — AEO guard: the FAQs feed both the visible accordion and FAQPage
+  // JSON-LD, so each module needs enough question-shaped, unique, direct answers and no
+  // essay-length answer that answer engines cannot lift cleanly.
+  const faqQs = [...block.matchAll(/\bq: "([^"]+)"/g)].map((m) => m[1]);
+  const faqAs = [...block.matchAll(/\ba: "([^"]+)"/g)].map((m) => m[1]);
+  const longAnswers = faqAs.filter((a) => a.trim().split(/\s+/).length > 80);
+  check(`${module.id}: at least 8 FAQs for question answering`, faqQs.length >= 8, `found ${faqQs.length}`);
+  check(
+    `${module.id}: FAQ question and answer counts match`,
+    faqQs.length > 0 && faqQs.length === faqAs.length,
+    `${faqQs.length} q vs ${faqAs.length} a`,
+  );
+  check(
+    `${module.id}: every FAQ question ends with "?"`,
+    faqQs.every((q) => q.trim().endsWith('?')),
+    faqQs.filter((q) => !q.trim().endsWith('?')).join(' | '),
+  );
+  check(
+    `${module.id}: FAQ questions are unique`,
+    new Set(faqQs).size === faqQs.length,
+    `${faqQs.length - new Set(faqQs).size} duplicate(s)`,
+  );
+  check(
+    `${module.id}: FAQ answers stay concise (<= 80 words)`,
+    longAnswers.length === 0,
+    longAnswers.length ? `${longAnswers.length} answer(s) over 80 words` : '',
+  );
 }
 
 check('every module has a distinct simulator', new Set(simulators).size === simulators.length);
 
 // ── 5. Simulator wiring ───────────────────────────────────────────────────────────────────────
 const pageSource = read(PAGE);
+
+// ── 9c. AEO structured data and answer-engine index ──────────────────────────────────────────
+check(
+  'module page emits FAQPage JSON-LD from the visible FAQ array',
+  /faqPageJsonLd\(detail\.faqs\)/.test(pageSource),
+);
+check(
+  'module page emits HowTo JSON-LD from the visible steps',
+  /howToJsonLd\(/.test(pageSource) && /detail\.steps\.map/.test(pageSource),
+);
+check(
+  'module page renders the FAQ section with a stable #faq anchor and labelled heading',
+  /id="faq"/.test(pageSource) && /aria-labelledby="module-faq-heading"/.test(pageSource),
+);
+check(
+  'module page renders each visible FAQ question and answer',
+  /\{faq\.q\}/.test(pageSource) && /\{faq\.a\}/.test(pageSource),
+);
+const llms = read('public/llms.txt');
+for (const module of EXPECTED) {
+  check(
+    `llms.txt lists /modules/${module.id} for answer engines`,
+    llms.includes(`/modules/${module.id}`),
+  );
+}
 for (const module of EXPECTED) {
   const file = join(MODULES_DIR, `${module.component}.tsx`);
   const wired = pageSource.includes(`from "../../../components/modules/${module.component}"`);
