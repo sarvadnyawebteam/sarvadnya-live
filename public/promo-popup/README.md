@@ -33,21 +33,21 @@ Drop the popup artwork in this folder, then register each file in `lib/promo-pop
 
 | File | Links to |
 | :--- | :--- |
+| `new-year.webp` (2880×1440, **always first**) | `/services/tss` |
 | `5.webp` (1920×960) | `/modules/container-handling` |
 | `cfa.webp` (1920×960) | `/modules/cf-agencies` |
 | `7.webp` (1920×960) | `/services/tally-on-whatsapp` |
 | `8.webp` (1920×960) | `/services/mobile-app-biz` |
 | `721 upate.png` (2560×1280) | `/services/tss` |
-
 | `public/greeting-popup.webp` (1280×640, previous DMS card) | `/brochures/dms-module-brochure.pdf` |
 
 > **Not in the popup rotation (since 2026-12-21):** `gstr3b.png` (2560×1280) was removed from
 > `PROMO_IMAGES` on the owner's request. The file is kept here for other use; add it back to
 > `PROMO_IMAGES` if it should rotate again.
 
-> **Not in the popup rotation (since 2026-12-28):** `christmas.webp` (1920×960, 188 KB) was
-> removed from `PROMO_IMAGES` and the temporary `alwaysFirst` pin was reverted; the carousel is
-> back to its normal randomised rotation. The artwork is kept here for future seasonal use.
+> **Not in the popup rotation (since 2026-12-31):** `christmas.webp` (1920×960, 188 KB) was
+> removed from `PROMO_IMAGES` (replaced by the New Year creative as the pinned first slide). The
+> artwork is kept here for future seasonal use.
 
 Replace a file in place (same name) to update the artwork without touching code, or add a new file
 here and register it in `PROMO_IMAGES` in `lib/promo-popup.ts`.

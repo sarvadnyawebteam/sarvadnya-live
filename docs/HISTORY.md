@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-31 — New Year promo popup pinned first (like Christmas): added `new-year.webp` as `alwaysFirst` leading to `/services/tss`, restored pinned-first preload/order logic, and removed Christmas/Diwali seasonal popup creatives/files from the rotation](history/2026-12-31-new-year-promo-popup-first.md)
+
 - [2026-12-29 — Module FAQ + AEO / question-answering pass: expanded all six module FAQs to 9-11 direct answers, added HowTo JSON-LD from visible steps, #faq anchor and labelled FAQ heading, module entries + quick answers in llms.txt, answer-first homepage module FAQ, AEO guards in check:modules; typecheck/checks/deterministic suites pass, test:all stops only at deployed-site sara-test 503](history/2026-12-29-module-faq-aeo-answer-engine.md)
 
 - [2026-12-29 — Customized module pages refreshed with owner's updated JFM benefit copy: Container Handling, CFA, Housing Society, Transport, Garment and Broker/Agent rewritten in simpler sales-led language with echoed benefits, new CTA copy, updated SEO metadata/keywords, synced seed modules, Sara catalogue/fallback answers and `/shop?group=module` entries](history/2026-12-29-module-benefits-sales-copy-refresh.md)
