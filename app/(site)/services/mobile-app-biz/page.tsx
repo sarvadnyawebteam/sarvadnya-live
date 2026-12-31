@@ -23,50 +23,13 @@ export default function MobileAppBizPage() {
     setModalConfig({ isOpen: true, type, service });
   };
 
-  // CHANGE: 2026-12-01 — feature grid rebuilt from the product's own documented features.
-  // Removed: "AES-256" (the vendor only documents encryption during sync), any percentage
-  // claim and any business/user count.
+  // CHANGE: 2026-12-31 — feature grid aligned to the owner-supplied creative:
+  // Quotations & Orders, Record Collections, E-Way Bill & E-Invoice, Follow-up Reminders,
+  // Team Access & Alerts, Live Business Reports.
   const mobileFeatures = [
     {
-      title: "Zero Accountant Dependency",
-      desc: "View live bank balances, daily sales, and profits instantly without having to call your accounts team.",
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      )
-    },
-    {
-      title: "Spot Dead Stock Instantly",
-      desc: "Quickly identify which products are your fast-movers and which inventory is sitting idle and blocking your cash.",
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      )
-    },
-    {
-      title: "GPS Sales Tracking",
-      desc: "Geo-tagged check-in and check-out of customer visits, visit notes and order booking on the spot, so field productivity is visible.",
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      )
-    },
-    {
-      title: "Outstanding Reminders",
-      desc: "Send payment reminders and share invoices with customers over WhatsApp, email or SMS in a few taps.",
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      )
-    },
-    {
-      title: "Data Entry From The App",
-      desc: "Create sales invoices, sales orders, receipts, purchase invoices, purchase orders and payments that sync back to Tally.",
+      title: "Quotations & Orders",
+      desc: "Create quotations and sales orders from your phone — everything syncs back to Tally.",
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -74,8 +37,35 @@ export default function MobileAppBizPage() {
       )
     },
     {
-      title: "Limited User Access",
-      desc: "You decide what each user can see and can remove access at any time — sales users never see P&L, cash and bank balances or expenses.",
+      title: "Record Collections",
+      desc: "Record receipts and collections against customer invoices while you are on the move.",
+      icon: (
+        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      )
+    },
+    {
+      title: "E-Way Bill & E-Invoice",
+      desc: "Generate e-way bills and e-invoices directly from your mobile, from any location.",
+      icon: (
+        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      )
+    },
+    {
+      title: "Follow-up Reminders",
+      desc: "Set follow-ups and send payment reminders to customers from your phone.",
+      icon: (
+        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      )
+    },
+    {
+      title: "Team Access & Alerts",
+      desc: "Give each team member limited access based on their job role and stay updated with activity alerts.",
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -83,20 +73,11 @@ export default function MobileAppBizPage() {
       )
     },
     {
-      title: "Multiple Companies",
-      desc: "Add the companies covered by your TallyPrime licence and switch between them from the company menu.",
+      title: "Live Business Reports",
+      desc: "Check live sales, collections, outstanding and stock reports on your mobile — with multiple filters.",
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1" />
-        </svg>
-      )
-    },
-    {
-      title: "Reports On The Go",
-      desc: "Top customers and items, daybook, ledger, expense and order analysis — opened on the mobile phone and shared as PDF or Excel.",
-      icon: (
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
       )
     }
@@ -107,15 +88,15 @@ export default function MobileAppBizPage() {
   const roleBenefits = [
     {
       title: "For Business Owners",
-      desc: "See daily sales, collections, outstanding and stock on your phone. Check reports and decide what each team member can see — sales users never see P&L, cash and bank balances or expenses.",
+      desc: "Check live sales, collections, outstanding and stock reports on your phone. Give each team member limited access and stay updated with alerts.",
     },
     {
       title: "For Your Sales Team",
-      desc: "Create sales orders, record receipts, check customer outstanding and follow up on payments from the phone. Everything syncs back to Tally, so the office sees it without re-entry.",
+      desc: "Create quotations and sales orders, record collections and set follow-up reminders from the phone — everything syncs back to Tally.",
     },
     {
       title: "For Your Accounts Team",
-      desc: "Create sales invoices, purchase invoices, orders, receipts and payments from the app — from any location — and keep Tally updated.",
+      desc: "Generate e-way bills and e-invoices, create sales and purchase invoices, and record receipts and payments from any location — keeping Tally updated.",
     },
   ];
 
@@ -145,13 +126,14 @@ export default function MobileAppBizPage() {
               
             </div>
             {/* CHANGE: 2026-12-07 — headline/content refocused on the mobile app use-case (orders + sales team control on mobile).
-                CHANGE: 2026-12-31 — benefit-first headline per manager feedback; keep Tally on Mobile as the product name. */}
+                CHANGE: 2026-12-31 — benefit-first headline per manager feedback; keep Tally on Mobile as the product name.
+                CHANGE: 2026-12-31 — headline/subheading updated to the owner-supplied creative copy. */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-5 sm:mb-6 leading-tight tracking-tight">
-              View Your Tally Reports{' '}
-              <span className="text-[#006569]">on Your Mobile</span>
+              Access Your Business Reports from Tally{' '}
+              <span className="text-[#006569]">on Your Mobile!</span>
             </h1>
             <p className="text-slate-600 text-base md:text-lg max-w-xl leading-relaxed mb-7 sm:mb-8 font-semibold">
-              Check sales, collections, stock and outstanding from your phone. Give your sales team limited access to create orders and record collections, and see team performance — with everything synced back to Tally.
+              Track, manage, and sync your business data on the go.
             </p>
             <div className="flex flex-wrap gap-3 sm:gap-4">
               {/* CHANGE: 2026-12-01 — "Get Now" replaced by "Download Now" (owner). It opens our
@@ -212,7 +194,7 @@ export default function MobileAppBizPage() {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 sm:mb-4">What You and Your Team Can Do with Tally on Mobile</h2>
           <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto">Benefits for the business owner, the sales team and the accounts team — from the data already in your Tally.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {mobileFeatures.map((feature, i) => (
             <div key={i} className="h-full p-6 sm:p-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow duration-300 group">
               <div className="w-12 h-12 bg-[#E5F4F4] text-[#006569] rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300">

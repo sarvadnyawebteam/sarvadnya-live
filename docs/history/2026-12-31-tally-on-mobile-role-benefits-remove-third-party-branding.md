@@ -46,3 +46,19 @@
 - `npm run test:sara-catalog` — 43/43 PASS.
 - `npm run test:news-verify` — 39/0 PASS.
 - No production build run (AGENTS working mode: targeted checks only unless requested).
+
+## Follow-up (same day) — new headline, subheading and 6-feature list
+
+- Updated the main page hero to the owner-supplied creative copy:
+  - H1: "Access Your Business Reports from Tally on Your Mobile!"
+  - Subheading: "Track, manage, and sync your business data on the go."
+- Replaced the 8 feature cards with the 6 owner-listed features:
+  - Quotations & Orders
+  - Record Collections
+  - E-Way Bill & E-Invoice
+  - Follow-up Reminders
+  - Team Access & Alerts
+  - Live Business Reports
+- Updated the role cards to match (e-way bill/e-invoice confirmed by owner; quotations/orders, collections, follow-ups, team access/alerts, live reports).
+- Updated metadata in `app/(site)/services/mobile-app-biz/layout.tsx` and Sara catalogue/topic wording.
+- Verification: same targeted suite re-run (typecheck, h1, alt, seo, schema, sara-local, sara-catalog, news-verify) — all pass.

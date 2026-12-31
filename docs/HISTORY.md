@@ -19,7 +19,7 @@
 
 ### 2026-12
 
-- [2026-12-31 — Tally on Mobile: role-benefit copy (owner, sales team, accounts team + controlled access) and removed third-party Biz Analyst / By Khatabook branding from page copy, search, find-solution, Sara, partner row, email signature and download screenshots; kept Tally on Mobile title; typecheck/checks/sara/news suites pass](history/2026-12-31-tally-on-mobile-role-benefits-remove-third-party-branding.md)
+- [2026-12-31 — Tally on Mobile: role-benefit copy (owner, sales team, accounts team + controlled access), new owner-supplied headline/subheading and 6-feature list (incl. E-Way Bill & E-Invoice), and removed third-party Biz Analyst / By Khatabook branding from page copy, search, find-solution, Sara, partner row, email signature and download screenshots; kept Tally on Mobile title; typecheck/checks/sara/news suites pass](history/2026-12-31-tally-on-mobile-role-benefits-remove-third-party-branding.md)
 
 - [2026-12-31 — New Year promo popup pinned first (like Christmas): added `new-year.webp` as `alwaysFirst` leading to `/services/tss`, restored pinned-first preload/order logic, and removed Christmas/Diwali seasonal popup creatives/files from the rotation](history/2026-12-31-new-year-promo-popup-first.md)
 
