@@ -193,7 +193,6 @@ export const STATIC_REVIEWS: Review[] = [
 /** Canonical brand row — same order getPartners('brand') reconciles to (lib/partners.ts). */
 export const STATIC_PARTNERS: Partner[] = [
     { name: 'AWS', imageUrl: '/PartnerBrands/AWS.png' },
-    { name: 'Biz Analyst', imageUrl: '/PartnerBrands/BizAnalyst.png' },
     { name: 'TallyPrime', imageUrl: '/tallyprime logo.png' },
     { name: 'OTU', imageUrl: '/PartnerBrands/OTU.png' },
     { name: 'NoSky', imageUrl: '/PartnerBrands/Nosky.webp' },

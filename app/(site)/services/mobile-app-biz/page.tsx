@@ -102,6 +102,23 @@ export default function MobileAppBizPage() {
     }
   ];
 
+  // CHANGE: 2026-12-31 — manager feedback: present benefits by role (owner, sales team,
+  // accounts team) instead of feature jargon, keeping the Tally on Mobile name.
+  const roleBenefits = [
+    {
+      title: "For Business Owners",
+      desc: "See daily sales, collections, outstanding and stock on your phone. Check reports and decide what each team member can see — sales users never see P&L, cash and bank balances or expenses.",
+    },
+    {
+      title: "For Your Sales Team",
+      desc: "Create sales orders, record receipts, check customer outstanding and follow up on payments from the phone. Everything syncs back to Tally, so the office sees it without re-entry.",
+    },
+    {
+      title: "For Your Accounts Team",
+      desc: "Create sales invoices, purchase invoices, orders, receipts and payments from the app — from any location — and keep Tally updated.",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[linear-gradient(90deg,rgba(249,251,245,1)_0%,rgba(244,242,234,1)_53%,rgba(238,236,223,1)_100%)]  text-slate-900">
       {/* Cinematic Hero Section (Themed Hero) */}
@@ -127,13 +144,14 @@ export default function MobileAppBizPage() {
               </div>
               
             </div>
-            {/* CHANGE: 2026-12-07 — headline/content refocused on the mobile app use-case (orders + sales team control on mobile). */}
+            {/* CHANGE: 2026-12-07 — headline/content refocused on the mobile app use-case (orders + sales team control on mobile).
+                CHANGE: 2026-12-31 — benefit-first headline per manager feedback; keep Tally on Mobile as the product name. */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-5 sm:mb-6 leading-tight tracking-tight">
-              Live Orders &amp; Sales Tracking{' '}
-              <span className="text-[#006569]">in Your Pocket</span>
+              View Your Tally Reports{' '}
+              <span className="text-[#006569]">on Your Mobile</span>
             </h1>
             <p className="text-slate-600 text-base md:text-lg max-w-xl leading-relaxed mb-7 sm:mb-8 font-semibold">
-              Manage orders, track collections, and stay connected with your field sales team from the Tally on Mobile app. Check live Tally data, book orders, and follow up on payments—right from your phone.
+              Check sales, collections, stock and outstanding from your phone. Give your sales team limited access to create orders and record collections, and see team performance — with everything synced back to Tally.
             </p>
             <div className="flex flex-wrap gap-3 sm:gap-4">
               {/* CHANGE: 2026-12-01 — "Get Now" replaced by "Download Now" (owner). It opens our
@@ -191,8 +209,8 @@ export default function MobileAppBizPage() {
       <section className="py-10 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="text-center mb-8 sm:mb-12">
           {/* CHANGE: 2026-12-01 — renamed per owner: the product is Tally on Mobile. */}
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 sm:mb-4">Why MSME Owners Love Tally on Mobile</h2>
-          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto">Everything you need to manage cash flow, field teams, and inventory while on the go.</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 sm:mb-4">What You and Your Team Can Do with Tally on Mobile</h2>
+          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto">Benefits for the business owner, the sales team and the accounts team — from the data already in your Tally.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {mobileFeatures.map((feature, i) => (
@@ -207,17 +225,36 @@ export default function MobileAppBizPage() {
         </div>
       </section>
 
+      {/* Role Benefits — CHANGE: 2026-12-31 — manager feedback: answer "what can my team do?"
+          by role (owner, sales team, accounts team) and keep controlled access clear. */}
+      <section className="py-10 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-3 sm:mb-4">Who Benefits from Tally on Mobile?</h2>
+          <p className="text-slate-500 font-medium text-sm sm:text-base max-w-2xl mx-auto">See what you, your sales team and your accounts team can do from the mobile phone — with controlled access to your Tally data.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          {roleBenefits.map((role) => (
+            <div key={role.title} className="h-full p-6 sm:p-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
+              <h3 className="text-lg font-black text-slate-900 mb-2 sm:mb-3">{role.title}</h3>
+              <p className="text-slate-500 text-sm leading-relaxed font-medium">{role.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-sm font-semibold text-[#006569]">
+          Controlled access: you decide what each user can see and can remove access at any time.
+        </p>
+      </section>
+
       {/* Analytics Section */}
       <section className="py-10 sm:py-14 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          {/* CHANGE: 2026-12-01 — the file is 4800x2336 (2.06:1) but sat in an aspect-video box
-              with object-fill, which squashed it ~13% vertically. Container now matches the real
-              ratio and the image is not stretched. */}
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl aspect-[4800/2336] max-w-lg mx-auto w-full">
-            <Image 
-              src="/biz.jpg" 
-              alt="Tally on Mobile dashboard showing sales, stock and outstanding on a mobile phone" 
-              fill 
+          {/* CHANGE: 2026-12-31 — replaced the third-party "India's No.1 Tally on Mobile App"
+              banner with our own Tally on Mobile promo creative (no third-party brand/claim). */}
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl aspect-[2/1] max-w-lg mx-auto w-full">
+            <Image
+              src="/promo-popup/8.webp"
+              alt="Tally on Mobile reports showing sales, cash flow and outstanding on a phone"
+              fill
               sizes="(min-width: 1024px) 32rem, 100vw"
               className="object-cover"
             />

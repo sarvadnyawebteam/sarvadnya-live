@@ -191,7 +191,7 @@ const RECOMMENDATION_MAP: Record<string, { label: string, category: string }> = 
   backup: { label: 'Cloud Backup Solution', category: 'SECURITY' },
   amc: { label: 'Priority AMC Support', category: 'SERVICES' },
   tdl: { label: 'Process Automation (TDL)', category: 'AUTOMATION' },
-  mobile: { label: 'BizAnalyst Mobile App', category: 'MOBILE' },
+  mobile: { label: 'Tally on Mobile', category: 'MOBILE' },
   whatsapp: { label: 'Tally on WhatsApp', category: 'AUTOMATION' },
   training: { label: 'Corporate Staff Training', category: 'SERVICES' },
   industryModule: { label: 'Industry Vertical Module', category: 'SPECIALIZATION' }

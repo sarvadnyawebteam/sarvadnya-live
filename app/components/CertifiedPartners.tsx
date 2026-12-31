@@ -69,7 +69,7 @@ import { Partner } from "@/lib/partners";
 const HUB_ID = 'TallyPrime';
 
 const BRAND_STROKES: Record<string, { stroke: string; ringClass: string }> = {
-  'Biz Analyst': { stroke: '#38bdf8', ringClass: 'ring-sky-400/40' },
+  // CHANGE: 2026-12-31 — Biz Analyst removed from the partner row (third-party branding).
   'OTU':         { stroke: '#f59e0b', ringClass: 'ring-amber-400/50' },
   'AWS':         { stroke: '#f97316', ringClass: 'ring-orange-400/40' },
   'NoSky':       { stroke: '#0f172a', ringClass: 'ring-slate-900/30' },
@@ -90,15 +90,13 @@ const LOOP_DEPTH = 128;    // deep control-point for a prominent elliptical swee
                            // bottom — the SVG uses overflow-visible so the loop stays round)
 const LOOP_TUCK = 0.30;    // horizontal spread of the elliptical under-loop control points
 
-// Mobile 2-1-2 star slots (sm and below): TallyPrime central, brands on the corners.
-// rev-12 — slots splayed outward (x 18/82) so five EQUAL-size cards (96×72 / sm 128×96)
-// fit around the hub with ~3.8px side gaps at 360px.
+// Mobile 2-1-1 star slots (sm and below): TallyPrime central, 2 brands top, 1 bottom.
+// CHANGE: 2026-12-31 — 4 partners after removing the third-party app logo (was 2-1-2).
 const MOBILE_HUB = { x: 50, y: 50 };
 const MOBILE_SLOTS: Array<{ x: number; y: number }> = [
-  { x: 18, y: 20 },   // top-left — AWS
-  { x: 82, y: 20 },   // top-right — Biz Analyst
-  { x: 18, y: 80 },   // bottom-left — OTU
-  { x: 82, y: 80 },   // bottom-right — NoSky
+  { x: 25, y: 20 },   // top-left — AWS
+  { x: 75, y: 20 },   // top-right — OTU
+  { x: 50, y: 80 },   // bottom-center — NoSky
 ];
 
 function linePos(index: number, count: number, y: number): { x: number; y: number } {
@@ -169,10 +167,10 @@ const CertifiedPartners = ({ initialData }: { initialData?: Partner[] }) => {
             </div>
 
             <div className="mx-auto max-w-7xl px-6">
-                {/* ---------------- MOBILE 2-1-2 STAR (sm 640px and below) ————————-
-                    TallyPrime central, 2 brands top row, 2 brands bottom row.
-                    rev-12 — ALL FIVE cards are the same size (96×72 / sm 128×96), enlarged
-                    30%+ vs the old 72×56 brands; cards are SQUARISH (rounded-md) chips. */}
+                {/* ---------------- MOBILE 2-1-1 STAR (sm 640px and below) ————————-
+                    TallyPrime central, 2 brands top row, 1 brand bottom center.
+                    CHANGE: 2026-12-31 — 4 partners after removing the third-party app logo;
+                    all cards keep the same size (96×72 / sm 128×96), SQUARISH (rounded-md) chips. */}
                 <div className="relative md:hidden w-full h-48 sm:h-64">
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none"
                          className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -229,7 +227,7 @@ const CertifiedPartners = ({ initialData }: { initialData?: Partner[] }) => {
                 </div>
 
                 {/* ---------------- DESKTOP SINGLE-ROW + ELLIPTICAL UNDER-LOOP (md+) ————————-
-                    All 5 partners on one line, TallyPrime slightly raised & one size larger;
+                    All 4 partners on one line, TallyPrime slightly raised & one size larger;
                     deep elliptical overflow-visible loops under the row. */}
                 <div className="relative hidden md:block w-full h-24 lg:h-32 xl:h-36">
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none"

@@ -271,7 +271,8 @@ export function getFallbackResponse(userInput: string): string {
     // it before the generic integration pattern and link the actual page.
     [/\bcrm\b|customer\s+relationship|lead\s+management|leads?|follow[-\s]?ups?|sales\s+pipeline/, "Our **CRM Solution** keeps leads, customers and follow-ups in one place and connects to TallyPrime so data is not entered twice. We scope it around your sales workflow before proposing the setup. [[Explore CRM Solution|/products/crm]]\n\nHow does your team handle enquiries and follow-ups today?"],
     [/integration|sync|connect|api|erp|ecommerce|shopify|amazon|flipkart/, "**TallyPrime** connects with CRMs, ERPs, and e-commerce through our **Data Integration** service. We've built custom workflows for 200+ businesses. What system are you using?"],
-    [/mobile|phone|android|app|access|remote|travel|outside|on the go|away/, "**Tally on Mobile** gives you live dashboards on your phone — bank balances, daily sales, stock status — no more calling your accountant. [[See It|/services/mobile-app-biz]]\n\nWant a quick demo?"],
+    // CHANGE: 2026-12-31 — role-benefit wording; keep Tally on Mobile product name.
+    [/mobile|phone|android|app|access|remote|travel|outside|on the go|away/, "**Tally on Mobile** gives you live reports on your phone and lets your sales team create orders and record collections with limited access — no more calling your accountant. [[See It|/services/mobile-app-biz]]\n\nWant a quick demo?"],
     [/training|learn|teach|team|staff|students?|workshop/, "**Corporate Training** is customized for your team — GST, payroll, inventory, MIS reports — with certified Tally experts. For self-paced lessons, Learn Sara teaches step by step. [[Open Learn Sara|/learn-sara]]\n\nWant to schedule a workshop?"],
     // CHANGE: 2026-12-19 — Expert Advice is the premium consulting service Sara
     // recommends for usage/support questions.

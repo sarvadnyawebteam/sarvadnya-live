@@ -313,7 +313,7 @@ async function fetchPartners(type?: string) {
   const col = await getCollection('partners');
 
   // CHANGE: 2026-08-26 — The home "Certified Industry Partners" showcase (type=brand) is owned by the
-  // FRONTEND canonical list in lib/partners.ts (AWS → Biz Analyst → TallyPrime → OTU → NoSky). Every read
+  // FRONTEND canonical list in lib/partners.ts (AWS → TallyPrime → OTU → NoSky). Every read
   // reconciles the DB to that list (delete stale entries, upsert missing, enforce order) so the sequence and
   // logos stay correct even if the DB still holds old seed data (e.g. CredFlow / "Tally Software").
   // Admin-managed types (about / team) are left untouched.

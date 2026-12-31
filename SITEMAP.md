@@ -19,7 +19,7 @@ This document serves as a structured map of the Sarvadnya Infotech LLP website t
 ## Services & Expertise
 - **AMC (`/services/amc`)**: Annual Maintenance Contracts for continuous Tally support.
 - **Corporate Training (`/services/corporate-training`)**: Professional staff training programs.
-- **Mobile App (`/services/mobile-app-biz`)**: BizAnalyst integration for Tally on mobile.
+- **Tally on Mobile (`/services/mobile-app-biz`)**: View Tally reports on mobile and give the sales team limited access.
 - **Tally on WhatsApp (`/services/tally-on-whatsapp`)**: Automated messaging and report sharing.
 - **TDL Customization (`/services/tdl`)**: Custom feature development (Tally Definition Language).
 - **TSS Renewal (`/services/tss`)**: Tally Software Services subscription management.

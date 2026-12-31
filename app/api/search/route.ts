@@ -164,7 +164,8 @@ const STATIC_PAGES = [
   { title: 'Careers', description: 'Join our team at Sarvadnya Infotech.', url: '/careers', type: 'Page' },
   { title: 'Annual Maintenance Contract (AMC)', url: '/services/amc', description: 'Professional Tally AMC services.', type: 'Page' },
   { title: 'Corporate Training', description: 'Professional Tally training for your staff.', url: '/services/corporate-training', type: 'Page' },
-  { title: 'Mobile App (BizAnalyst)', url: '/services/mobile-app-biz', description: 'Access Tally data on your mobile.', type: 'Page' },
+  // CHANGE: 2026-12-31 — remove third-party app name from search results; keep Tally on Mobile.
+  { title: 'Tally on Mobile', url: '/services/mobile-app-biz', description: 'View your Tally reports on your mobile and give your sales team limited access.', type: 'Page' },
   { title: 'Tally on WhatsApp', url: '/services/tally-on-whatsapp', description: 'Send invoices and reports via WhatsApp.', type: 'Page' },
   { title: 'Tally Customization (TDL)', url: '/services/tdl', description: 'Custom Tally features for your business.', type: 'Page' },
   { title: 'Tally Software Services (TSS)', url: '/services/tss', description: 'Renew TSS for updates and remote access.', type: 'Page' },
@@ -181,7 +182,6 @@ const SITE_MAP = [
   { title: 'Cloud Backup Solution', url: '/products#tallydrive', description: 'AES-256 encrypted backup for Tally data, local files and your whole computer.' },
   { title: 'AMC Services', url: '/services/amc', description: 'Professional Tally AMC services for peace of mind.' },
   { title: 'Corporate Training', url: '/services/corporate-training', description: 'Professional Tally training for your staff.' },
-  { title: 'Tally on Mobile', url: '/services/mobile-app-biz', description: 'Access Tally data on your mobile with BizAnalyst.' },
   { title: 'Tally to WhatsApp', url: '/services/tally-on-whatsapp', description: 'Send Tally invoices and reports via WhatsApp.' },
   { title: 'TDL Customization', url: '/services/tdl', description: 'Custom Tally features tailored to your business.' },
   { title: 'TSS Renewal', url: '/services/tss', description: 'Renew TSS for latest updates and remote access.' },

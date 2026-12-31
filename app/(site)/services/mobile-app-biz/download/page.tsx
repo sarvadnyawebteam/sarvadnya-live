@@ -42,49 +42,23 @@ const mobilePhoneSteps: Step[] = [
 ];
 
 const tallySteps: Step[] = [
+  // CHANGE: 2026-12-31 — removed the desktop connector screenshots from the steps: they
+  // showed the third-party app name in the title bar (and one a vendor email address).
   {
     title: 'Open the same link on the Tally computer',
     body: 'On a desktop the link opens the desktop application download instead of a store. That desktop application is the connector that reads your Tally data.',
-    image: {
-      src: '/mobile-app/connector-email.png',
-      width: 760,
-      height: 599,
-      alt: 'Desktop connector start screen asking for the email address',
-      caption: 'The connector starts by asking for your email.',
-    },
   },
   {
     title: 'Enter the same email and sign in',
     body: 'Use the email from your mobile phone. If you signed up on the mobile phone, sign in here with the same password; if you are new, sign up here first — creating this account is what starts the 7-day trial.',
-    image: {
-      src: '/mobile-app/connector-signup.png',
-      width: 781,
-      height: 586,
-      alt: 'Desktop connector sign-up form with name, email, mobile and password fields',
-      caption: 'Sign up or sign in with the same email.',
-    },
   },
   {
     title: 'Let it find Tally, then add your company',
     body: 'Keep the company open in Tally. If the port is the usual 9000 the connector finds Tally by itself; otherwise type the port number. Select the company you want on the mobile phone and press Add.',
-    image: {
-      src: '/mobile-app/add-company.png',
-      width: 782,
-      height: 586,
-      alt: 'Desktop connector company list with the selected company and an Add button',
-      caption: 'Open the company in Tally first, then add it here.',
-    },
   },
   {
     title: 'Choose the start month, press Done, then Restart',
     body: 'Pick the timezone and the month from which you want the data on your mobile phone, press Done, and restart the connector when it asks. The first sync then runs in the background.',
-    image: {
-      src: '/mobile-app/sync-finish.png',
-      width: 792,
-      height: 565,
-      alt: 'Desktop connector confirmation screen after a company is added',
-      caption: 'After Restart, the first sync starts on its own.',
-    },
   },
 ];
 
@@ -162,7 +136,7 @@ function StepList({ steps }: { steps: Step[] }) {
   return (
     <ol className="mt-5 space-y-5">
       {steps.map((item, i) => (
-        <li key={item.title} className="min-w-0 grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-5">
+        <li key={item.title} className={`min-w-0 grid gap-3 sm:gap-5 ${item.image ? 'sm:grid-cols-[minmax(0,1fr)_11rem]' : 'sm:grid-cols-1'}`}>
           <div className="flex items-start gap-3">
             <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#006569] text-[11px] font-black text-white">
               {i + 1}
