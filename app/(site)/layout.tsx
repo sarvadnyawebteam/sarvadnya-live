@@ -41,10 +41,12 @@ const NotificationToast = dynamic(() => import("../components/NotificationToast"
 
 // CHANGE: 2026-08-27 — site-wide title template + default description so every
 // (site) route gets AI/search-friendly fallback metadata.
+// CHANGE: 2027-01-02 — GSC 28d: "tally prime 7.2.1" / "tally 7.2.1" are the largest
+// product-version queries; the site default now names the current release.
 export const metadata: Metadata = {
   title: { default: 'Sarvadnya Infotech LLP — Tally Certified Partner Since 2008', template: '%s | Sarvadnya Infotech LLP' },
   description:
-    'Tally Certified Partner trusted by 1500+ businesses. TallyPrime, Tally on Cloud, AMC, Tally on WhatsApp, encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX,
+    'Tally Certified Partner trusted by 1500+ businesses. TallyPrime 7.2.1, Tally on Cloud, AMC, Tally on WhatsApp, encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX,
 };
 
 // CHANGE: 2026-11-25 — removed getSettingsData() and the layout's DB read entirely.

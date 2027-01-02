@@ -169,7 +169,7 @@ export const SECTIONS: Section[] = [
     // removed; the section now describes the searchable shortcut list accurately.
     description:
       'Searchable TallyPrime keyboard shortcut list for vouchers, navigation, reports, GST and printing.',
-    // NOTE: keep different from the lesson seoTitle ('Tally Prime Shortcut Keys List') so the
+    // NOTE: keep different from the lesson seoTitle ('Tally Shortcut Keys List (F1-F12)') so the
     // section page and the lesson page never render duplicate <title> tags.
     seoTitle: 'Tally Prime Shortcut Keys',
     seoDescription:
@@ -410,9 +410,13 @@ export const LESSONS: Lesson[] = [
     bodyMd:
       "TallyPrime 7.2.1 is a release update in the TallyPrime 7.2 line. The notes below cover the UAE e-Invoicing updates published by Tally (last updated December 18, 2026) and the India e-Invoicing update for RCM purchases and service imports. Before updating a live business, confirm the exact build and release notes for your edition, then apply the update on a backup-first plan.\n\n![TallyPrime 7.2.1 release update](/images/insights/tallyprime-7-2-1.webp)\n\n## UAE: Release 7.2.1 (Last updated December 18, 2026)\n\nTo use e-Invoicing services, you will need a TallyPrime license valid for the UAE region.\n\nTallyPrime 7.2.1 simplifies e-Invoicing setup, makes it easier to download purchase e-Invoices, and gives convenient access to registration details in TallyPrime.\n\n### Seamlessly download Purchase e-Invoices\n\n- Download Purchase e-Invoices and view them along with Purchase Return e-Invoices in an exclusive **Purchase e-Invoices** report.\n- The earlier e-Invoice report has been renamed to **Sales e-Invoices** to view them separately from Purchase e-Invoices.\n\n### Enhanced e-Invoicing setup experience\n\n- The **Enable Value Added Tax (VAT)** option under **F11 (Features)** has been renamed to **Enable Value Added Tax (VAT) and e-Invoicing**, making it easier to configure VAT and e-Invoicing requirements from a single location.\n- Specify if e-Invoicing applies to **Corporate Tax-Registered Companies**, **e-Invoice and VAT**, or **VAT only**.\n- If your company’s base currency is different from AED, specify the **Conversion rate to AED** and override it in transactions, if needed.\n- Update masters with the required **HSN Code, Description and Category of Supplies under Reverse Charge** and conveniently override them in transactions, if needed.\n\n### View e-Invoicing registration details\n\n- The earlier **Reset e-Invoicing Registration Details** option under **Alt+Z (Exchange) > All VAT Options** has been renamed to **View e-Invoicing Registration Details**.\n- You can now view and manage the e-Invoicing registration details, if required.\n\n## India: e-Invoicing for RCM Purchases & Service Imports\n\nTallyPrime now supports e-Invoice generation for purchases for unregistered dealers under RCM and IMPS.\n\nThis helps in:\n\n- Direct exchange of e-Invoices with IRP.\n- Automatic update of IRN details in vouchers, including Acknowledgement Number & Date and QR Code.\n\n| Milestone | Date |\n| :-- | :-- |\n| Voluntary e-Invoice generation available for RCM and IMPS transactions | 15-Dec-2026 |\n| e-Invoice generation mandatory for eligible purchase transactions | 1-Jan-2027 |\n\n## Safe upgrade checklist (before you update)\n\n| Check | Why it matters |\n| :-- | :-- |\n| **Exact release/build** | Confirm 7.2.1 in **F1 (Help) > About** after install so the machine is actually updated. |\n| **TSS status** | A valid TSS is required for eligible product updates and statutory releases. |\n| **TDL/add-ons** | Custom TDLs and add-ons should be tested on a copy of data before the team moves. |\n| **UAE e-Invoicing setup** | Verify VAT/e-Invoicing settings, AED conversion rate, HSN/Reverse Charge masters and registration details. |\n| **India RCM/IMPS flow** | Test RCM/IMPS purchase e-Invoice generation, IRN, acknowledgement and QR code update in vouchers. |\n| **Backup** | A readable backup is the rollback plan if a local customisation fails. |\n\n1. Take a readable backup of every company and store it outside the data folder.\n2. Note the current release from **F1 (Help) > About**.\n3. Update one computer first, not the whole network.\n4. Open TallyPrime, confirm the release shows 7.2.1, and load your company data.\n5. Validate the workflows you use: UAE VAT/e-Invoicing, Purchase/Sales e-Invoices, RCM/IMPS e-Invoices (India), GST/TDS reports and key voucher prints.\n6. Test every custom TDL/add-on on the updated machine.\n7. Roll out to other users only after the first machine matches.\n\n## Need help validating the update?\n\nAs a Tally Certified Partner, Sarvadnya Infotech can check your TSS, back up data, install the update, test TDLs and confirm UAE e-Invoicing or India RCM/IMPS outputs before your full team moves.\n\n**[Contact us for a TallyPrime update check](/contact?service=Tally%20Upgradation)**",
     // CHANGE: 2026-12-21 — title trimmed so the final <title> stays under the 60-char SERP budget.
-    seoTitle: 'TallyPrime 7.2.1 Release Notes',
+    // CHANGE: 2027-01-02 — GSC 28d: 2,218 impressions, 17 clicks (0.77%), position 5.5.
+    // "tally prime 7.2.1" (243 impressions, 0 clicks, position 8.3) and "tally 7.2.1" (208, 1
+    // click) are pure version lookups; "What's New" + release date/features gives the result a
+    // reason to be clicked over Tally's own download page.
+    seoTitle: "TallyPrime 7.2.1: What's New",
     seoDescription:
-      'TallyPrime 7.2.1 release notes: UAE e-Invoicing updates, Purchase e-Invoices, VAT setup, registration details, India RCM/IMPS e-Invoice support and a checklist.',
+      'TallyPrime 7.2.1 release date & features: UAE e-Invoicing updates, Purchase e-Invoices, VAT setup, India RCM/IMPS e-Invoice support and an upgrade checklist.',
     quickAnswer:
       'TallyPrime 7.2.1 (UAE notes updated Dec 18, 2026) adds UAE e-Invoicing setup/download improvements and supports India e-Invoice generation for RCM/IMPS purchases (voluntary 15-Dec-2026, mandatory 1-Jan-2027 for eligible transactions). Update after backup, TSS/TDL checks, and workflow validation.',
     relatedLinks: [
@@ -488,9 +492,12 @@ export const LESSONS: Lesson[] = [
     // CHANGE: 2026-12-21 — GSC 16-month report: 2,162 impressions, 5 clicks (0.23%), position 5.6.
     // "Tally ERP 9 vs Tally Prime" is the exact query shape; the description opens with the
     // "difference between" phrase users type.
+    // CHANGE: 2027-01-02 — GSC 28d: 1,538 impressions, 2 clicks (0.13%), position 5.6.
+    // The Hinglish "tally or tally prime me kya antar hai" family (142 impressions, 0 clicks)
+    // asks "which is better"; the description now opens with that answer shape.
     seoTitle: 'Tally ERP 9 vs Tally Prime',
     seoDescription:
-      'Difference between Tally ERP 9 and Tally Prime: interface, Go To navigation, Switch To, reporting, licensing, TSS and the upgrade path, plus what stays same.',
+      'Difference between Tally ERP 9 and Tally Prime: which is better, interface, Go To navigation, Switch To, reporting, licensing, TSS and the upgrade path.',
     keywords: [
       // CHANGE: 2026-12-24 — 2027 intent keyword.
       'tally erp 9 vs tally prime 2027',
@@ -612,9 +619,13 @@ We install and validate the update, keep your data on a verified backup, and che
     // release-notes page so future versions can sit beside it without rewriting the whole hub.
     // CHANGE: 2026-12-21 — GSC 16-month report: "tally prime 7.2" carried 184 impressions and
     // 0 clicks at position 9.6. Title is trimmed to the release-notes query.
-    seoTitle: 'TallyPrime 7.2 Release Notes',
+    // CHANGE: 2027-01-02 — GSC 28d: 632 impressions, 1 click (0.16%), position 8.8. The query
+    // cluster is "tally prime 7.2" (140), "tally 7.2 new features" (21) and "tally prime 7.2
+    // features" (51 on the 7.2.1 page); the title now names Features + Upgrade, and the
+    // description leads with "features and release notes".
+    seoTitle: 'TallyPrime 7.2 Features & Upgrade',
     seoDescription:
-      'TallyPrime 7.2 release notes: GSTR-9 export to Excel, 30-day e-invoice and e-way bill sessions, TDS FVU format, purchase order print and an upgrade checklist.',
+      'TallyPrime 7.2 features and release notes: GSTR-9 export to Excel, 30-day e-invoice/e-way bill sessions, TDS FVU, purchase order print and an upgrade checklist.',
     quickAnswer:
       'TallyPrime 7.2 (also written Tally Prime 7.2) adds purchase-order print templates, GSTR-9 data export from Annual Computation, e-invoice/e-way bill login sessions up to 30 days, TDS/TCS support for the latest FVU, and GST/tobacco deemed-taxable-value updates. For the latest 7.2.1 update notes (UAE e-Invoicing and India RCM/IMPS), see the 7.2.1 release page.',
     relatedLinks: [
@@ -831,9 +842,13 @@ Automatic voucher numbering switches to Automatic (Manual Override) so inserting
 As a Tally Certified Partner since 2008, Sarvadnya Infotech helps MCA-governed companies move to TallyPrime Edit Log Release, configure the audit trail and validate company data after migration.
 
 **[Talk to our team about TallyPrime Edit Log](/contact?service=Tally%20Upgradation)**`,
-    seoTitle: 'TallyPrime Edit Log vs TallyPrime',
+    // CHANGE: 2027-01-02 — GSC 28d: 282 impressions, 1 click (0.35%), position 4.1. The query
+    // set is "tally prime vs tally prime edit log" (21), "difference between tally prime and
+    // tally prime edit log" (19), "tally edit log vs tally prime" (15). Title now matches the
+    // TallyPrime-first order and the word "difference".
+    seoTitle: 'TallyPrime vs Edit Log: Difference',
     seoDescription:
-      'TallyPrime Edit Log vs regular TallyPrime: Edit Log keeps the audit trail on with no disable option for MCA compliance; standard TallyPrime can toggle it.',
+      'Difference between TallyPrime and TallyPrime Edit Log: Edit Log keeps the audit trail on with no disable option for MCA; regular TallyPrime can toggle it.',
     quickAnswer:
       'The core difference is whether the edit log can be turned off. TallyPrime Edit Log Release is enabled by default with no option to disable, for MCA audit trail compliance from 1 April 2023. Regular TallyPrime has the edit log off by default and lets you enable or disable it when needed.',
     keywords: [
@@ -911,9 +926,14 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech helps MCA-governed c
     // The query cluster is "tally prime shortcut keys" (674), "tally shortcut keys" (466),
     // "tally prime shortcut keys pdf" and "sales voucher shortcut key". The title keeps the exact
     // query and the description now names the PDF/cheat-sheet intent and the shortcut keys.
-    seoTitle: 'Tally Prime Shortcut Keys List',
+    // CHANGE: 2027-01-02 — GSC 28d: 27,698 impressions, 94 clicks (0.34%), position 6.3.
+    // "tally shortcut keys" (787 impressions, 1 click, position 3.25) is the largest query on
+    // the site and "tally function keys" (203, 0 clicks) sits beside it; the title now leads
+    // with "Tally Shortcut Keys" + F1-F12 and the description names the PDF intent, calculator
+    // and debit/credit note keys inside the 160-char budget.
+    seoTitle: 'Tally Shortcut Keys List (F1-F12)',
     seoDescription:
-      'Tally Prime shortcut keys list: F1-F12 function keys, voucher keys F4-F9, Alt+F5 to Alt+F9 notes, Alt+G Go To, Ctrl+N calculator and a printable PDF.',
+      'Tally shortcut keys list: F1-F12 function keys, F4-F9 vouchers, Alt+F5/F6 debit & credit note, Alt+G Go To, Ctrl+N calculator. Save or print as PDF.',
     quickAnswer:
       'Use F1-F12 for the main TallyPrime actions: F1 Help, F2 Date, F3 Company, F4 Contra, F5 Payment, F6 Receipt, F7 Journal, F8 Sales, F9 Purchase, F10 Voucher Types, F11 Features and F12 Configuration. Alt+G opens Go To, Alt+F8 is Delivery Note and Ctrl+N opens the calculator.',
     relatedLinks: [
@@ -1183,9 +1203,12 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech helps MCA-governed c
     // Keeping the query's exact opening words in the title; the brand suffix still fits.
     // CHANGE: 2026-12-21 — GSC 16-month report: 1,998 impressions, 2 clicks (0.10%), position 8.3.
     // The exact query is "how to create company in tally" / "...in tally prime step by step".
+    // CHANGE: 2027-01-02 — GSC 28d: 1,153 impressions, 0 clicks, position 6.9. "create
+    // company shortcut key in tally" (8) and "tally create company shortcut key" (4) are in
+    // the cluster; the description now names the shortcut key before the steps.
     seoTitle: 'How to Create a Company in Tally',
     seoDescription:
-      'How to create a company in TallyPrime step by step: Alt+K > Create Company, enter name, address, state, financial year, books beginning and GSTIN, then Ctrl+A.',
+      'How to create a company in TallyPrime: shortcut Alt+K > Create Company, enter name, address, state, financial year, books beginning and GSTIN, then Ctrl+A.',
     quickAnswer:
       'Press Alt+K (Company) > Create Company in TallyPrime. Fill the company and mailing names, address, state, financial year and books-beginning date, set the base currency and GST details, then accept with Ctrl+A.',
     relatedLinks: [
@@ -1255,9 +1278,13 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech helps MCA-governed c
     // Queries are "ledger master in tally prime" (87), "create ledger in tally prime shortcut keys"
     // (62) and "ledger alter shortcut in tally prime" (61). Title and answer lead with the
     // ledger master term and the actual shortcut keys.
+    // CHANGE: 2027-01-02 — GSC 28d: 2,398 impressions, 9 clicks (0.38%), position 6.4.
+    // Queries are "create ledger in tally prime shortcut keys" (21), "ledger alter shortcut
+    // in tally prime" (29) and "ledger create shortcut key" (16). Title stays exact; the
+    // description now says "shortcut keys" and names Alt+C as well as Alt+G and Ctrl+Enter.
     seoTitle: 'Ledger Master in TallyPrime',
     seoDescription:
-      'Ledger master in TallyPrime: create with Alt+G > Create Master > Ledger, pick the right group, alter with Ctrl+Enter and keep the balance sheet and P&L correct.',
+      'Ledger master in TallyPrime shortcut keys: create ledger with Alt+G > Create Master > Ledger or Alt+C, alter with Ctrl+Enter, pick the right group for reports.',
     quickAnswer:
       'A group classifies accounts; a ledger holds the actual balance. Create a ledger with Alt+G (Go To) > Create Master > Ledger, or press Alt+C on the fly, pick its group, then accept with Ctrl+A. Alter it with Ctrl+Enter during voucher entry. The group decides where the ledger appears in reports.',
     relatedLinks: [
@@ -1479,9 +1506,13 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your comp
     // CHANGE: 2026-12-21 — GSC 16-month report: 22,938 impressions, 60 clicks (0.26%), position 6.5.
     // Description now names the voucher shortcut keys and examples so the snippet matches
     // "types of voucher in tally" plus the long-tail "voucher entry in tally with example".
-    seoTitle: 'Types of Vouchers in TallyPrime',
+    // CHANGE: 2027-01-02 — GSC 28d: 14,435 impressions, 39 clicks (0.27%), position 5.4.
+    // "types of voucher in tally" (131), "vouchers in tally" (98), "types of vouchers in
+    // tally" (83), "tally voucher types" (59) and "tally vouchers list" (72) all use "Tally"
+    // (not "TallyPrime"); the title now matches that exact phrase and adds "List".
+    seoTitle: 'Types of Vouchers in Tally (List)',
     seoDescription:
-      'Types of vouchers in TallyPrime with shortcut keys: Contra F4, Payment F5, Receipt F6, Journal F7, Sales F8, Purchase F9, Debit Note Alt+F5, Credit Note Alt+F6.',
+      'Types of vouchers in Tally list with shortcut keys: Contra F4, Payment F5, Receipt F6, Journal F7, Sales F8, Purchase F9, Debit Note Alt+F5, Credit Note Alt+F6.',
     quickAnswer:
       'TallyPrime groups vouchers into accounting (Contra F4, Payment F5, Receipt F6, Journal F7, Sales F8, Purchase F9, Debit Note Alt+F5, Credit Note Alt+F6), inventory (Physical Stock Ctrl+F7, Stock Journal Alt+F7, Delivery Note Alt+F8, Receipt Note Alt+F9) and order vouchers (Sales Order Ctrl+F8, Purchase Order Ctrl+F9).',
     relatedLinks: [
@@ -1567,9 +1598,12 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your comp
     // CHANGE: 2026-11-03 — GSC 28d: 59 impressions, 0 clicks, position 10.7.
     // CHANGE: 2026-12-21 — GSC 16-month report: 1,256 impressions, 0 clicks, position 7.8.
     // Title now matches the exact query "cost centre in tally prime".
+    // CHANGE: 2027-01-02 — GSC 28d: 1,476 impressions, 0 clicks, position 6.5. The Hinglish
+    // "tally me cost center kya hai in hindi" / "kaise banaye" cluster (~44 impressions) is
+    // answered by a description that now opens with "what it is" and "enable/create".
     seoTitle: 'Cost Centre in Tally Prime',
     seoDescription:
-      "Cost centre in TallyPrime: enable from F11 > Accounting Features, create cost centres and categories, allocate expenses in vouchers and read the Breakup report.",
+      'Cost centre in TallyPrime: what it is, enable from F11 > Accounting Features, create cost centres and categories, allocate expenses, read the Breakup report.',
     keywords: [
       'cost centre in tally prime',
       'cost category in tally prime',
@@ -1633,9 +1667,14 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your comp
     // Title now names GSTR-3B (the query people type) and the description spells out the
     // enable -> ledger -> invoice -> report path with the actual export key.
     // CHANGE: 2026-12-24 — 2027 keyword added to the SERP title (24 chars + brand suffix).
-    seoTitle: 'GST in Tally Prime 2027',
+    // CHANGE: 2027-01-02 — GSC 28d: 1,892 impressions, 4 clicks (0.21%), position 6.6.
+    // The GST number cluster ("how to add gst number in tally prime" 20, "how to change gst
+    // number in tally prime" 18, "tally me gst kaise lagaye" 16) was landing on the ERP 9
+    // news post; this TallyPrime guide now leads the title with "GST Number" and keeps
+    // GSTR-3B, while the description opens with the add-or-change answer.
+    seoTitle: 'GST Number in Tally Prime & GSTR-3B',
     seoDescription:
-      'Enable GST in TallyPrime, set GSTIN, HSN/SAC and tax ledgers, raise a GST invoice and generate or export GSTR-1 and GSTR-3B from GST Reports with Alt+E.',
+      'How to add or change GST number in TallyPrime: enable GST in F11, set GSTIN, HSN/SAC and tax ledgers, raise a GST invoice and export GSTR-1 & GSTR-3B.',
     quickAnswer:
       'GST is built into TallyPrime: press F11 (Company Features), switch on Maintain GST, add GSTIN, HSN/SAC and State on the party ledger, then record the voucher. GST reports are under Display > Statutory Reports > GST Reports.',
     faqIntro: 'Short answers to the GST questions most often asked by Tally users.',
@@ -1919,7 +1958,11 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your comp
     // CHANGE: 2026-12-21 — GSC 16-month report: "tss verify" (438 impressions, 0 clicks) and
     // "tss full form" (162) are answered here. Title names TSS/licence/cloud explicitly and the
     // description opens with the full form.
-    seoTitle: 'TSS, Tally Licence & Cloud Access',
+    // CHANGE: 2027-01-02 — GSC 28d: "tss full form" (42 impressions, 0 clicks, position 9.8),
+    // "tss full form in tally" (10), "tss kya hota hai" (6), "tss meaning in hindi" (8).
+    // The title now opens with the exact "TSS Full Form" query; the description keeps the
+    // Tally Software Services answer, verify path and licence/cloud coverage.
+    seoTitle: 'TSS Full Form & Tally Licence Guide',
     seoDescription:
       'TSS full form is Tally Software Services. What TSS unlocks, how to verify TSS status in Manage License, which TallyPrime licence fits and Tally Cloud Access.',
     keywords: [
@@ -2030,9 +2073,12 @@ As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your comp
       'Look up the action in the tables below and read the Tally.ERP 9 key in the last column. Where it says None, the circulated list gives no ERP 9 key for that TallyPrime action. The middle columns show the TallyPrime key, its menu location and where it works.',
     // CHANGE: 2026-12-21 — GSC 16-month report: 1,853 impressions, 6 clicks (0.32%), position 7.7.
     // The query is "tally erp 9 shortcut keys" (85 impressions, 0 clicks).
+    // CHANGE: 2027-01-02 — GSC 28d: 1,693 impressions, 4 clicks (0.24%), position 7.4.
+    // Queries are "tally erp 9 shortcut keys" (14) and "tally erp 9 short cut keys list" (6);
+    // description now leads with the list and "shortcuts" wording.
     seoTitle: 'Tally ERP 9 Shortcut Keys List',
     seoDescription:
-      'Tally.ERP 9 shortcut keys list for faster data entry: general, reports, vouchers, masters and data processing, grouped by action with the TallyPrime key.',
+      'Tally.ERP 9 shortcut keys list: general, reports, vouchers, masters and data processing shortcuts, grouped by action with the TallyPrime key for comparison.',
     keywords: [
       'tally erp 9 shortcut keys',
       'erp 9 shortcut keys',

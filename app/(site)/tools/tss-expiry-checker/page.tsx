@@ -15,10 +15,13 @@ import { breadcrumbJsonLd, faqPageJsonLd, seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-12-21 — GSC 16-month report: "tss verify" carried 438 impressions and 0 clicks
 // at position 6.8, and "verify tss" another 87. The title and description now lead with that
 // exact verb and keep the tool's free/no-signup promise.
+// CHANGE: 2027-01-02 — GSC 28d: "tss verify" still 162 impressions, 0 clicks (position 5.5);
+// the page itself 510 impressions, 0 clicks (position 6.1). The snippet now leads with "Free"
+// and "TSS expiry date" so the no-cost, no-signup promise is visible before mobile truncation.
 export const metadata: Metadata = seoMetadata({
   title: "TSS Verify: Check TSS Expiry Date",
   description:
-    "TSS verify tool: enter your TSS coverage end date to see how many days are left, what keeps working and what stops. Free TSS expiry checker, no signup.",
+    "Free TSS verify tool: enter your TSS coverage end date to see how many days are left, what keeps working and what stops. No signup, nothing stored.",
   path: "/tools/tss-expiry-checker",
   keywords: [
     "tss verify",

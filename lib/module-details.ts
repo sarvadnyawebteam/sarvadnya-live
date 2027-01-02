@@ -591,7 +591,10 @@ const HOUSING_SOCIETIES: ModuleDetail = {
   shortDescription: "Member records, maintenance billing, interest and audit reports in Tally.",
   fullDescription:
     "Housing society work means member records, recurring bills and interest calculations every month. This module keeps all of it inside TallyPrime. Maintain each member's personal, share, mortgage and nomination details in one place. Generate monthly or quarterly maintenance bills quickly, track interest due on pending payments with high accuracy, and bulk print or email bills directly from Tally with interest, due amount and last receipt details. When a flat changes hands, shift billing to the new member and stop the old member's bill easily. Get audit-ready reports such as Form I and Form J from Tally itself, with GST handled as per the Society Act.",
-  metaTitle: "Housing Society Billing Module for TallyPrime",
+  // CHANGE: 2027-01-02 — GSC 28d: "society module" 62 impressions, 0 clicks (position 8.8);
+  // "tally housing society module free download" 17 impressions, 2 clicks. The exact
+  // "society module" wording now leads the meta title; description unchanged.
+  metaTitle: "Housing Society Module for Tally",
   metaDescription:
     "Manage member and share details, auto-bill maintenance, track interest and get audit-ready Form I/Form J reports in Tally.",
   keywords: [

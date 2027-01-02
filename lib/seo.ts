@@ -50,10 +50,20 @@ export const SITE_KEYWORDS = [
   'MSME Tally software',
   'Sarvadnya Technologies',
   'free TDL for TallyPrime',
+  // CHANGE: 2027-01-02 — GSC 28d (4-31 Dec 2026): top impression families. Carried
+  // site-wide like the owner sales terms above; page-level keywords still come first.
+  'Tally shortcut keys',
+  'Tally prime shortcut keys',
+  'types of vouchers in tally',
+  'TallyCloudAccess',
+  'TSS verify',
+  'TallyPrime Edit Log',
 ];
 
+// CHANGE: 2027-01-02 — GSC 28d: "tally prime 7.2.1" (243 impressions) and "tally 7.2.1"
+// (208) are the largest product-version queries. Default description now names 7.2.1.
 export const SITE_DESCRIPTION =
-  'Tally Certified Partner trusted by 1500+ MSMEs. TallyPrime (Silver, Gold, Server), Tally on Cloud, AMC, Tally on WhatsApp, encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX;
+  'Tally Certified Partner trusted by 1500+ MSMEs. TallyPrime 7.2.1, Tally on Cloud, AMC, Tally on WhatsApp, cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX;
 
 const parallelPath = (path: string) =>
   path === '' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;

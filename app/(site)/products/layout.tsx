@@ -9,8 +9,11 @@ import { seoMetadata } from "@/lib/seo";
 // compare ("tally prime silver", "tally gold", "tally server"). "Editions" keeps it textually
 // distinct from the comparison post /news/tallyprime-silver-gold-server-difference.
 // CHANGE: 2026-12-01 — owner: SEO title pass. Descriptive label -> action intent.
+// CHANGE: 2027-01-02 — GSC 28d: /products 77 impressions, 0 clicks at position 2.6 (a
+// top-3 ranking with no clicks is a snippet problem). The three edition names searchers
+// compare now lead the title; "Compare TallyPrime Editions" is kept in the description.
 export const metadata = seoMetadata({
-  title: "Compare TallyPrime Editions",
+  title: "TallyPrime Silver vs Gold vs Server",
   description: "Compare TallyPrime Silver, Gold and Server editions: users, multi-user access and the right fit.",
   path: "/products",
   keywords: ["tallyprime products", "tally silver", "tally gold", "tally server", "tallyprime pricing"],

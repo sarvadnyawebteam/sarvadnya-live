@@ -19,6 +19,8 @@
 
 ### 2027-01
 
+- [2027-01-02 — GSC 28-day + GA4 + December report SEO/CTR pass: global SEO settings (SITE_KEYWORDS/SITE_DESCRIPTION + default 7.2.1 metadata), 12 Tally Insights titles/descriptions, 10 live news posts + ticker snapshot, 2 live celebration metadata updates, contact/cloud/tools/products/TallyDrive layouts and Housing module meta; check:seo/schema/h1, check:modules 140/140, news-verify 39/0 green; live news seeded (10 updated/27) and pushed](history/2027-01-02-gsc-ga4-seo-ctr-pass.md)
+
 - [2027-01-02 — Pay-any-amount top-bar flow + Razorpay Payment Link return receipt (`/pay` → `/pay/receipt`), ₹1 trial removed everywhere incl. live DB, module hero Buy Now + 18% GST for published-price modules (CFA/Housing/SalesMan/Container/Garment), TSS 2-year 10% off base first then 18% GST (9,558/28,674/14,337), nested admin price-manager parity; typecheck/build/tests/guards + live probe green](history/2027-01-02-pay-any-amount-receipt-modules-buy-now-tss-gst.md)
 
 ### 2026-12

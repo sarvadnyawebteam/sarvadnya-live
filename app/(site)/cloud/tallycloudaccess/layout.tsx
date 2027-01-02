@@ -13,9 +13,13 @@ import { seoMetadata } from "@/lib/seo";
 // 2 clicks (0.18%), position 6.5; "tallycloudaccess" (1,092 impressions, 0.37% CTR) and
 // "tally cloud access" (771 impressions, 0 clicks). The title now carries the product name
 // and cloud providers, and the description opens with both spellings.
+// CHANGE: 2027-01-02 — GSC 28d: "tallycloudaccess" still 137 impressions, 0 clicks at
+// position 2.75 while the title rendered as "Tally Cloud Access on AWS & Oracle" (the exact
+// one-word product name lived only in the description). The one-word spelling now leads the
+// title; description keeps both spellings and the device/backup promise.
 export const metadata = seoMetadata({
-  title: "Tally Cloud Access on AWS & Oracle",
-  description: "TallyCloudAccess: run TallyPrime on AWS, Oracle or Windows Server from any laptop or tablet, with daily backups.",
+  title: "TallyCloudAccess on AWS & Oracle",
+  description: "TallyCloudAccess (Tally Cloud Access): run TallyPrime on AWS, Oracle or Windows Server from anywhere, with daily backups.",
   path: "/cloud/tallycloudaccess",
   keywords: ["tally cloud access", "tallycloudaccess", "tallyprime cloud", "tally on cloud", "tally cloud", "tally cloud server", "tally aws oracle cloud"],
 });

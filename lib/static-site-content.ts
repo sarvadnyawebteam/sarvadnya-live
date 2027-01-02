@@ -90,24 +90,27 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'tallyprime-silver-gold-server-difference',
         title: 'Which TallyPrime Edition Fits Your Team in 2027: Silver, Gold or Server?',
         date: 'October 26, 2026',
-        description: 'TallyPrime Silver, Gold and Server compared for 2027: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
+        description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
     },
     {
         // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'tally-prime-rental-vs-perpetual-licence',
         title: 'Which TallyPrime Licence Should You Buy in 2027: Rental or Perpetual?',
         date: 'October 26, 2026',
-        description: 'Perpetual or rental TallyPrime licence in 2027: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
+        description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
     },
     {
         // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'document-management-system-for-tally',
         title: 'How to Find Documents in Seconds in TallyPrime in 2027',
         date: 'October 23, 2026',
-        description: 'Attach, open and email any document inside TallyPrime in 2027. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
+        description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
     },
     {
         slug: 'how-to-renew-tally-tss-offline',
@@ -117,16 +120,18 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         // CHANGE: 2026-12-21 — titles/descriptions synced with scripts/seed_news.mjs (GSC pass).
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'what-is-tally-capital',
         title: 'What Is TallyCapital and How Does the Business Loan Work?',
         date: 'October 13, 2026',
-        description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. Who can apply and what approval depends on.",
+        description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for Tally customers, applied in TallyPrime. Who can apply and what approval depends on.",
     },
     {
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'how-to-add-gst-number-in-tally-erp-9',
         title: 'How to Add a GST Number in Tally ERP 9 (Step by Step)',
         date: 'October 13, 2026',
-        description: 'How to add a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, and change the number later.',
+        description: 'How to add or change a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, then Ctrl+A.',
     },
     {
         slug: 'how-to-check-tss-expiry-date-tallyprime',
@@ -155,10 +160,11 @@ export const STATIC_NEWS: TickerNews[] = [
         description: 'A practical guide to Excel to Tally import in 2027: which masters to load first, how voucher rows become entries, and where the ready-made importers live.',
     },
     {
+        // CHANGE: 2027-01-02 — description synced with scripts/seed_news.mjs (GSC/GA4 pass).
         slug: 'tally-tss-expiry-meaning',
         title: 'TSS Expired in Tally: What It Means and How to Renew',
         date: 'September 5, 2026',
-        description: "TSS expired in Tally means your Tally Software Services subscription has lapsed. TSS full form is Tally Software Services. What stops, what still works and how to renew.",
+        description: "TSS expired in Tally means your Tally Software Services subscription lapsed. TSS full form is Tally Software Services: what stops, what works and how to renew.",
     },
 ];
 

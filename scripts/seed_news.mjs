@@ -170,7 +170,8 @@ To do it yourself, start on our download page at /services/mobile-app-biz/downlo
     seoTitle: 'Tally Partner in Mumbai: Checklist',
     date: 'August 31, 2026',
     category: 'Tally Partner',
-    description: 'A practical checklist for choosing a Tally partner in Mumbai - star certification, TSS renewal, support SLA, cloud backup and add-on capability - plus how to verify a claim.',
+    // CHANGE: 2027-01-02 — GSC 28d: description trimmed under 160 chars for mobile SERP.
+    description: 'Checklist for choosing a Tally partner in Mumbai: star certification, TSS renewal, support SLA, cloud backup, add-on capability and how to verify a claim.',
     tags: ['tally partner mumbai', 'tally certified partner', 'tally support', 'tally tss renewal'],
     link: '/products',
     author: 'Sarvadnya Infotech LLP',
@@ -827,11 +828,13 @@ For small and mid-size businesses, the decision is practical: if your team waits
     // 5.8; "tss expired in tally means" (159 impressions, 0 clicks), "tss full form" (162) and
     // "tss verify" (438) are the demand. Headline/seoTitle now match the exact query wording,
     // the description answers in the first line, and the body links the free TSS checker.
+    // CHANGE: 2027-01-02 — GSC 28d: 727 impressions, 1 click (0.14%), position 5.3. The old
+    // 169-char description was cut on mobile; trimmed to 159 chars with the answer intact.
     title: 'TSS Expired in Tally: What It Means and How to Renew',
     seoTitle: 'TSS Expired in Tally: What It Means',
     date: 'September 5, 2026',
     category: 'TSS & Renewals',
-    description: "TSS expired in Tally means your Tally Software Services subscription has lapsed. TSS full form is Tally Software Services. What stops, what still works and how to renew.",
+    description: "TSS expired in Tally means your Tally Software Services subscription lapsed. TSS full form is Tally Software Services: what stops, what works and how to renew.",
     // CHANGE: 2026-10-13 — tags extended with the Search Console question variants
     // ("what is tally tss", "what is tss in tally", "what does tss mean") that were
     // already being served by this post but not declared.
@@ -922,8 +925,10 @@ Share your serial number with Sarvadnya Infotech. We confirm status, quote the r
     // CHANGE: 2026-12-21 — GSC 16-month report: 1,137 impressions, 6 clicks (0.53%), position
     // 5.0. Description now carries the verify intent and the free checker link; body links it too.
     slug: 'how-to-check-tss-expiry-date-tallyprime',
+    // CHANGE: 2027-01-02 — GSC 28d: 600 impressions, 1 click (0.17%), position 3.6; title
+    // was 37 chars + 25-char brand suffix (62). Trimmed to 35 + 25 = 60 with the same query.
     title: 'How to Check the TSS Expiry Date in TallyPrime',
-    seoTitle: 'How to Check TSS Expiry in TallyPrime',
+    seoTitle: 'Check TSS Expiry Date in TallyPrime',
     date: 'October 7, 2026',
     category: 'TSS & Renewals',
     description: 'How to check and verify the TSS expiry date in TallyPrime: F1 (Help) > Settings > License > Manage License, what the coverage end date means, and when to renew.',
@@ -988,11 +993,13 @@ Sarvadnya Infotech renews TSS for businesses anywhere in India. Share your licen
     // The headline is now a question with the exact product phrase and the description opens
     // with both spellings and answers the "how it works" intent.
     slug: 'tally-cloud-access',
+    // CHANGE: 2027-01-02 — GSC 28d: 311 impressions, 2 clicks (0.64%), position 9.1;
+    // description trimmed 164 -> 148 chars so mobile does not truncate the setup/backup line.
     title: 'How Does Tally Cloud Access Work?',
     seoTitle: 'Tally Cloud Access: How It Works',
     date: 'September 2, 2026',
     category: 'Cloud',
-    description: 'Tally Cloud Access (TallyCloudAccess) runs TallyPrime on a hosted server you log in to from office, home or branch. Setup steps, users, backups and costs explained.',
+    description: 'Tally Cloud Access (TallyCloudAccess) runs TallyPrime on a hosted server you log in to from office, home or branch. Setup, users, backups and costs.',
     tags: ['tally cloud access', 'tallycloudaccess', 'tally on cloud', 'tallyprime cloud login', 'tally remote access', 'cloud tally mumbai'],
     link: '/cloud/tallycloudaccess',
     author: 'Sarvadnya Infotech LLP',
@@ -1196,11 +1203,14 @@ Need help with TSS renewal? Contact Sarvadnya Infotech LLP at https://sarvadnyai
     // suffix is not truncated, and the description names previous year, monthly and GST locks.
     slug: 'how-to-lock-data-in-tallyprime',
     // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    // CHANGE: 2027-01-02 — GSC 28d: 2,773 impressions, 42 clicks (1.51%), position 3.0. The
+    // best-ranking article had a 185-char description; trimmed to 159 chars with the answer
+    // and query words (previous year, financial year, month, GST) kept up front.
     title: 'How to Lock Data in TallyPrime in 2027 (Company, Users and Back-Dated Entries)',
     seoTitle: 'How to Lock Data in TallyPrime',
     date: 'November 3, 2026',
     category: 'Tally Prime',
-    description: 'How to lock Tally data for a previous year, financial year or month in TallyPrime in 2027: user access control, user roles, cut-off date for back-dated entries, GST and e-invoice locks.',
+    description: 'How to lock Tally data for previous year, financial year or month in TallyPrime: user access control, roles, cut-off date for back-dated entries and GST locks.',
     tags: ['how to lock data in tally prime', 'how to lock tally prime', 'user access control in tally prime', 'user roles in tally prime', 'lock back dated vouchers tally', 'tallyvault', 'edit log in tally prime', 'lock gst data in tally', 'e invoice lock in tally'],
     link: '/services/amc',
     author: 'Sarvadnya Infotech LLP',
@@ -1304,11 +1314,15 @@ Sarvadnya Infotech is a Tally certified partner based in CBD Belapur, Navi Mumba
     // 5.8. The GST number cluster is the largest zero-click informational cluster on the site;
     // the headline and description now spell out the step-by-step path and the "change it later"
     // intent, and the body adds a direct link to the TallyPrime GST guide for upgraders.
+    // CHANGE: 2027-01-02 — GSC 28d: 1,738 impressions, 5 clicks (0.29%), position 5.5.
+    // "how to change gst number in tally prime" (18) and "how to add gst number" (20) are
+    // in the cluster; the description now opens "add or change" and ends on the accept key.
+    // The TallyPrime GST number queries are now led by the /tally-insights GST guide.
     title: 'How to Add a GST Number in Tally ERP 9 (Step by Step)',
     seoTitle: 'Add GST Number in Tally ERP 9',
     date: 'October 13, 2026',
     category: 'GST & Compliance',
-    description: 'How to add a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, and change the number later.',
+    description: 'How to add or change a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, then Ctrl+A.',
     tags: ['how to add gst number in tally erp 9', 'how to add gst in tally erp 9', 'gstin in tally erp 9', 'tally erp 9 gst registration', 'change gst number in tally'],
     link: '/services/tss',
     author: 'Sarvadnya Infotech LLP',
@@ -1370,11 +1384,14 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // The headline keeps the question shape, the description names both spellings and the
     // business-loan intent, and the body adds the direct "Tally Capital loan" answer.
     slug: 'what-is-tally-capital',
+    // CHANGE: 2027-01-02 — GSC 28d: 175 impressions, 0 clicks, position 7.6. Queries use the
+    // two-word form "tally capital" (11+13+13) plus "tallycapital" (3); the title now uses
+    // "Tally Capital" and the 172-char description is trimmed to 159.
     title: 'What Is TallyCapital and How Does the Business Loan Work?',
-    seoTitle: 'What Is TallyCapital?',
+    seoTitle: 'What Is Tally Capital?',
     date: 'October 13, 2026',
     category: 'Business Finance',
-    description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. Who can apply and what approval depends on.",
+    description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for Tally customers, applied in TallyPrime. Who can apply and what approval depends on.",
     tags: ['what is tally capital', 'tallycapital', 'tally business loan', 'business loan for tally users', 'unsecured business loan msme', 'tally capital financing'],
     link: '/products/tallycapital',
     author: 'Sarvadnya Infotech LLP',
@@ -1421,11 +1438,14 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. If 
   {
     slug: 'document-management-system-for-tally',
     // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    // CHANGE: 2027-01-02 — GSC 28d: 239 impressions, 1 click (0.42%), position 6.3. The
+    // slug/tag query is "document management system for tally"; title now leads with it and
+    // the 161-char description is trimmed to 153.
     title: 'How to Find Documents in Seconds in TallyPrime in 2027',
-    seoTitle: 'How to Find Documents in TallyPrime',
+    seoTitle: 'Tally Document Management System',
     date: 'October 23, 2026',
     category: 'Tally Add-ons',
-    description: 'Attach, open and email any document inside TallyPrime in 2027. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
+    description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
     tags: ['document management software companies', 'document management system for tally', 'document management system in tallyprime', 'document management software for tally', 'attach documents in tallyprime', 'attach and email documents in tallyprime', 'tally document management add on', 'tdl dms for tally', 'find documents in seconds', 'paperless documentation tally'],
     link: '/addons',
     author: 'Sarvadnya Infotech LLP',
@@ -1529,11 +1549,13 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
   {
     slug: 'tally-prime-rental-vs-perpetual-licence',
     // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    // CHANGE: 2027-01-02 — GSC 28d: 90 impressions, 0 clicks, position 6.3; description
+    // trimmed 165 -> 157 chars for mobile.
     title: 'Which TallyPrime Licence Should You Buy in 2027: Rental or Perpetual?',
     seoTitle: 'Rental or Perpetual TallyPrime?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
-    description: 'Perpetual or rental TallyPrime licence in 2027: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
+    description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
     tags: ['tally prime license', 'tally prime on rent', 'tally prime rental', 'tally prime perpetual license', 'tally prime subscription', 'tally license renewal'],
     link: '/products',
     author: 'Sarvadnya Infotech LLP',
@@ -1589,11 +1611,15 @@ Sarvadnya Infotech handles TallyPrime licence purchases, TSS renewals and editio
   {
     slug: 'tallyprime-silver-gold-server-difference',
     // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    // CHANGE: 2027-01-02 — GSC 28d: 98 impressions, 0 clicks, position 5.8. Edition-name
+    // queries ("tally prime gold", "tally prime multi user") and the quiz-style silver/gold/
+    // server queries (31 impressions) are the demand; title names all three editions and the
+    // 169-char description is trimmed to 160.
     title: 'Which TallyPrime Edition Fits Your Team in 2027: Silver, Gold or Server?',
-    seoTitle: 'Which TallyPrime Edition Fits You?',
+    seoTitle: 'Silver, Gold or Server TallyPrime?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
-    description: 'TallyPrime Silver, Gold and Server compared for 2027: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
+    description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
     tags: ['tally prime silver vs gold', 'tally prime gold vs server', 'tally prime editions', 'tally prime multi user', 'tally prime single user', 'tally prime server'],
     link: '/products',
     author: 'Sarvadnya Infotech LLP',
@@ -2032,8 +2058,10 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // existing shop deep link; no tool page is invented. ASCII-only per house rule.
     slug: 'bank-statement-import-tallyprime',
     // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    // CHANGE: 2027-01-02 — GSC 28d: 125 impressions, 1 click (0.8%), position 8.6; the 43-char
+    // seoTitle exceeded the 60-char budget with the brand suffix. Trimmed to 35 + 25 = 60.
     title: 'How to Import a Bank Statement into TallyPrime in 2027',
-    seoTitle: 'How to Import Bank Statements in TallyPrime',
+    seoTitle: 'Import Bank Statement in TallyPrime',
     date: 'November 28, 2026',
     category: 'How To',
     description: 'Bring a bank statement into TallyPrime in 2027, match receipts and payments, and finish the reconciliation without typing each line twice.',

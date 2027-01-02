@@ -90,7 +90,8 @@ export default async function LessonPage({
       path: `/tally-insights/${lesson.sectionId}/${lesson.slug}`,
       datePublished: "2026-10-19",
       // CHANGE: 2026-12-19 — release-note pages updated (7.2.1 page added).
-      dateModified: "2026-12-19",
+      // CHANGE: 2027-01-02 — GSC/GA4 SEO pass updated lesson titles/descriptions.
+      dateModified: "2027-01-02",
       author: "Sarvadnya Infotech LLP",
     }),
   );

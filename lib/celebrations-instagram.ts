@@ -154,7 +154,9 @@ Keep your TSS active - that is why this update matters. Do not wait until Januar
     coverImage: '/celebrations/instagram-rcm-einvoice-2027.jpg',
     embedUrl: 'https://www.instagram.com/p/DhFopENNB4O/',
     externalUrl: 'https://www.instagram.com/p/DhFopENNB4O/',
-    seoTitle: 'TallyPrime 7.2.1 RCM e-Invoice 2027',
+    // CHANGE: 2027-01-02 — GSC 28d: 93 impressions, 0 clicks, position 6.6; seoTitle was
+    // 36 chars + 25-char brand suffix (61). Trimmed to 32 + 25 = 57; 2027 stays in description.
+    seoTitle: 'TallyPrime 7.2.1 RCM e-Invoicing',
     seoDescription:
       'TallyPrime 7.2.1 adds RCMDOM and RCMIMP reporting for RCM e-Invoicing: voluntary from 15 Dec 2026, mandatory from 1 Jan 2027 for eligible taxpayers.',
     keywords: [
@@ -354,9 +356,11 @@ Save the original reel for your next billing run and share it with your accounts
     coverImage: '/celebrations/instagram-export-invoice-pdf.jpg',
     embedUrl: 'https://www.instagram.com/reel/Dg-F8uttjud/',
     externalUrl: 'https://www.instagram.com/reel/Dg-F8uttjud/',
+    // CHANGE: 2027-01-02 — GSC 28d: 285 impressions, 0 clicks, position 4.2; queries include
+    // "how to save invoice as pdf in tally prime". Description now leads "Save or export".
     seoTitle: 'Export TallyPrime Invoice as PDF',
     seoDescription:
-      'Export a TallyPrime invoice as a PDF in seconds: Ctrl+E, C (Configure), File Format PDF, folder path, Ctrl+A, then E to Export.',
+      'Save or export a TallyPrime invoice as a PDF in seconds: Ctrl+E, C (Configure), File Format PDF, folder path, Ctrl+A, then E to Export.',
     keywords: [
       'tallyprime invoice pdf',
       'export invoice as pdf in tally',
