@@ -12,11 +12,17 @@ export interface PriceItem {
   validity?: string;
   /** Integer paise BEFORE GST and discounts. */
   basePaise: number;
-  /** GST percent (0..100). Applied to base; rounded half-up. */
+  /** GST percent (0..100). Applied to base (or to base − discount when discountBeforeGst). */
   gstPct: number;
-  /** Integer paise taken off the (base + GST) figure. 0 for most rows. */
+  /** Integer paise discount. By default taken off the (base + GST) figure; 0 for most rows. */
   discountPaise: number;
-  /** Derived: base + round(base·gst/100) − discount. This is what the cart charges. */
+  /**
+   * CHANGE: 2027-01-02 — TSS 2-year plans take the 10% discount off the BASE first, then
+   * add 18% GST on the discounted taxable value (9,000 − 900 = 8,100 + 18% = 9,558).
+   * Absent/false keeps the legacy base + GST − discount order (e.g. TallyPrime upgrade).
+   */
+  discountBeforeGst?: boolean;
+  /** Derived payable: default base + GST − discount; flagged rows (base − discount) + GST. */
   payablePaise: number;
   /** Slugs of the Amazon-style "frequently paired" items offered by Buy Now. */
   pairsWith: string[];
@@ -31,9 +37,7 @@ export interface PriceItem {
   updatedAt?: string | null;
 }
 
-export function computePayablePaise(basePaise: number, gstPct: number, discountPaise: number): number;
-/** CHANGE: 2026-10-17 — slug of the TEMPORARY ₹1 live payment trial (see prices-catalog.mjs). */
-export const PAYMENT_TRIAL_SLUG: string;
+export function computePayablePaise(basePaise: number, gstPct: number, discountPaise: number, discountBeforeGst?: boolean): number;
 export const PRICES_FALLBACK: PriceItem[];
 export function getFallbackPriceItem(slug: string): PriceItem | null;
 export function isKnownSlug(slug: string): boolean;

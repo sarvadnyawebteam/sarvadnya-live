@@ -20,6 +20,7 @@ import {
   Users,
 } from "lucide-react";
 import Footer from "../../../components/Footer";
+import BuyNowButton from "../../../components/cart/BuyNowButton";
 import AgentSimulator from "../../../components/modules/AgentSimulator";
 import CfaSimulator from "../../../components/modules/CfaSimulator";
 import ContainerSimulator from "../../../components/modules/ContainerSimulator";
@@ -31,6 +32,7 @@ import TransportSimulator from "../../../components/modules/TransportSimulator";
 import { getModules } from "@/lib/mongodb-utils";
 import { detailFromModule, getModuleDetail, type ModuleDetail } from "@/lib/module-details";
 import { hasEmbeddableVideo, moduleHref, type Module } from "@/lib/modules";
+import { getFallbackPriceItem, isSellable } from "@/lib/prices";
 import { breadcrumbJsonLd, faqPageJsonLd, howToJsonLd, seoMetadata } from "@/lib/seo";
 
 /**
@@ -177,6 +179,12 @@ export default async function ModuleDetailPage({
       : null;
 
   const hasVideo = hasEmbeddableVideo(detail.videoUrl);
+  // CHANGE: 2027-01-02 — modules with a published price (CFA, Housing Society, SalesMan/
+  // Agent, Container Handling, Garment) are now in the sellable price catalogue. Show a
+  // hero Buy Now button only for those; "On request" transport and unpriced modules stay
+  // demo/quote-only.
+  const priceItem = getFallbackPriceItem(detail.id);
+  const canBuy = priceItem !== null && isSellable(priceItem);
   const videoCopy = detail.videoCopy ?? {
     eyebrow: "See it in TallyPrime",
     title: `The ${detail.title.replace(/ (Module )?(for|in) TallyPrime$/, "")} in action`,
@@ -268,6 +276,9 @@ export default async function ModuleDetailPage({
           )}
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+            {canBuy && (
+              <BuyNowButton slug={detail.id} label="Buy Now" variant="hero" className="w-full sm:w-auto" />
+            )}
             <a
               href="#demo"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#D4EAEA] bg-[#D4EAEA] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#033B38] shadow-[0_2px_0_0_#033B38] transition-colors hover:bg-white sm:w-auto"
@@ -819,6 +830,7 @@ export default async function ModuleDetailPage({
 
       <ModuleCta
         title={detail.title}
+        slug={detail.id}
         pricing={detail.pricing}
         brochureUrl={detail.brochureUrl}
         heading={detail.ctaCopy?.heading}

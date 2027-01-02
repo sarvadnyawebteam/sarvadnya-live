@@ -387,6 +387,12 @@ export default function SiteChrome() {
             <span className="text-white/35">|</span>
             <Link href="/careers" className="cursor-pointer whitespace-nowrap transition-colors hover:text-white">Careers</Link>
             <span className="text-white/35">|</span>
+            {/* CHANGE: 2027-01-02 — Pay opens our pay-any-amount page, which creates a Razorpay
+                Payment Link with callback_url=/pay/receipt so the payer returns here to a receipt.
+                (razorpay.me's own page cannot redirect back to our site — its bundle hardcodes
+                callback_url to location.href.) */}
+            <Link href="/pay" className="cursor-pointer whitespace-nowrap transition-colors hover:text-white">Pay</Link>
+            <span className="text-white/35">|</span>
             <button
               type="button"
               onClick={openDrawer}

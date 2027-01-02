@@ -23,7 +23,9 @@ import {
   assertKeys,
   getPublishableKeyId,
   verifyWebhookSignature,
+  verifyPaymentLinkSignature,
 } from '../lib/cart/payment.ts';
+import { parseRupeesToPaise, isValidPayAmountPaise } from '../lib/pay.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -192,6 +194,54 @@ test('malformed signatures are rejected without throwing', () => {
   });
 });
 
+console.log('\n[3b] direct-pay Payment Link — signature + amount helpers');
+// Razorpay signs `${paymentLinkId}|${referenceId}|${status}|${paymentId}` with the API secret.
+const plSign = (payload, secret = SECRET) => crypto.createHmac('sha256', secret).update(payload).digest('hex');
+const PL = { paymentLinkId: 'plink_ABC123', referenceId: 'pay_REF123', status: 'paid', paymentId: 'pay_XYZ789' };
+const plPayload = `${PL.paymentLinkId}|${PL.referenceId}|${PL.status}|${PL.paymentId}`;
+
+test('valid payment-link signature passes', () => {
+  withEnv({ RAZORPAY_KEY_SECRET: SECRET }, () => {
+    eq(verifyPaymentLinkSignature({ ...PL, signature: plSign(plPayload) }), true, 'valid');
+  });
+});
+test('uppercase hex payment-link signature passes', () => {
+  withEnv({ RAZORPAY_KEY_SECRET: SECRET }, () => {
+    eq(verifyPaymentLinkSignature({ ...PL, signature: plSign(plPayload).toUpperCase() }), true, 'uppercase');
+  });
+});
+test('tampered payment-link status/reference/payment fails', () => {
+  withEnv({ RAZORPAY_KEY_SECRET: SECRET }, () => {
+    const sig = plSign(plPayload);
+    eq(verifyPaymentLinkSignature({ ...PL, status: 'partially_paid', signature: sig }), false, 'status');
+    eq(verifyPaymentLinkSignature({ ...PL, referenceId: 'pay_OTHER', signature: sig }), false, 'reference');
+    eq(verifyPaymentLinkSignature({ ...PL, paymentId: 'pay_OTHER', signature: sig }), false, 'payment');
+    eq(verifyPaymentLinkSignature({ ...PL, paymentLinkId: 'plink_OTHER', signature: sig }), false, 'link');
+    eq(verifyPaymentLinkSignature({ ...PL, signature: plSign(plPayload, 'attacker') }), false, 'wrong secret');
+  });
+});
+test('malformed payment-link signatures are rejected without throwing', () => {
+  withEnv({ RAZORPAY_KEY_SECRET: SECRET }, () => {
+    for (const bad of ['', 'deadbeef', 'z'.repeat(64), 'A'.repeat(63), 'A'.repeat(65)]) {
+      eq(verifyPaymentLinkSignature({ ...PL, signature: bad }), false, `sig "${bad.slice(0, 10)}"`);
+    }
+    eq(verifyPaymentLinkSignature({ ...PL, signature: plSign(plPayload) }), true, 'sanity');
+  });
+});
+test('rupee parser handles decimals/commas and rejects bad/out-of-range input', () => {
+  eq(parseRupeesToPaise('1'), 100, '₹1');
+  eq(parseRupeesToPaise('19.99'), 1999, '₹19.99');
+  eq(parseRupeesToPaise('1,250.5'), 125050, '₹1,250.50');
+  eq(parseRupeesToPaise('0'), null, 'below ₹1');
+  eq(parseRupeesToPaise('0.99'), null, '99 paise');
+  eq(parseRupeesToPaise('abc'), null, 'non-numeric');
+  eq(parseRupeesToPaise('10.999'), null, '3 decimals');
+  eq(parseRupeesToPaise('10000000.01'), null, 'above ceiling');
+  eq(isValidPayAmountPaise(100), true, 'min valid');
+  eq(isValidPayAmountPaise(99), false, 'min invalid');
+  eq(isValidPayAmountPaise(1_000_000_001), false, 'max invalid');
+});
+
 console.log('\n[4] static — routes keep the money + safety boundary');
 test('order route calls assertKeys() (not the retired assertTestKeys)', () => {
   const src = readFileSync(join(ROOT, 'app/api/cart/order/route.ts'), 'utf8');
@@ -229,6 +279,25 @@ test('demo seam stays test-only (unchanged by go-live)', () => {
   const src = readFileSync(join(ROOT, 'lib/demo/razorpay.ts'), 'utf8');
   ok(src.includes("const TEST_KEY_PREFIX = 'rzp_test_'"), 'demo must keep the test prefix gate');
   ok(!src.includes('RAZORPAY_MODE'), 'demo must NOT become mode-aware');
+});
+test('direct-pay create route calls assertKeys() and rate-limits before creating a link', () => {
+  const src = readFileSync(join(ROOT, 'app/api/pay/create/route.ts'), 'utf8');
+  ok(src.includes('assertKeys();'), 'create route must call assertKeys()');
+  ok(src.includes('createTransactionLimiter'), 'create route must carry a transaction limiter');
+  ok(src.indexOf('assertKeys();') < src.indexOf('createPaymentLink('), 'keys gate before gateway call');
+});
+test('direct-pay verify route checks HMAC before fetching payment details', () => {
+  const src = readFileSync(join(ROOT, 'app/api/pay/verify/route.ts'), 'utf8');
+  ok(src.includes('assertKeys();'), 'verify route must call assertKeys()');
+  ok(src.includes('verifyPaymentLinkSignature('), 'verify route must use the payment-link HMAC');
+  ok(src.indexOf('verifyPaymentLinkSignature(') < src.indexOf('fetchPaymentDetails('), 'HMAC before upstream fetch');
+  ok(src.includes("status !== 'paid'"), 'verify route must require a fully paid link');
+  ok(src.includes('createTransactionLimiter'), 'verify route must carry a transaction limiter');
+});
+test('webhook handles payment_link.paid as a backstop', () => {
+  const src = readFileSync(join(ROOT, 'app/api/cart/webhook/route.ts'), 'utf8');
+  ok(src.includes("'payment_link.paid'"), 'webhook must acknowledge payment_link.paid');
+  ok(src.includes('razorpayPaymentLinkId: linkId'), 'webhook must match the direct-pay order by link id');
 });
 
 console.log(`\n${failed === 0 ? '✅' : '❌'} payment gateway: ${passed} passed, ${failed} failed`);

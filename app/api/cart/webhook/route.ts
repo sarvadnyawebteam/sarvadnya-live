@@ -61,7 +61,7 @@ const RAZORPAY_ID_RE = /^[A-Za-z0-9_]{1,64}$/;
  * as "this order is paid". Everything else (payment.authorized, payment.failed, refund.*, …) is
  * acknowledged without changing our order — an authorized-but-uncaptured payment is not money.
  */
-const PAID_EVENTS = new Set(['payment.captured', 'order.paid']);
+const PAID_EVENTS = new Set(['payment.captured', 'order.paid', 'payment_link.paid']);
 
 export async function POST(request: Request) {
   // 1. Per-IP brake before anything else.
@@ -111,6 +111,52 @@ export async function POST(request: Request) {
   const orderEntity = ((payload.order as Record<string, unknown> | undefined)?.entity ?? null) as
     | Record<string, unknown>
     | null;
+  const paymentLinkEntity = ((payload.payment_link as Record<string, unknown> | undefined)?.entity ?? null) as
+    | Record<string, unknown>
+    | null;
+
+  // CHANGE: 2027-01-02 — direct-pay Payment Links are stored under razorpayPaymentLinkId (the
+  // order id does not exist until the link is paid), so payment_link.paid is the durable
+  // backstop for /pay/receipt. Same idempotent created -> verified advance as the cart path.
+  if (eventType === 'payment_link.paid') {
+    const linkId = typeof paymentLinkEntity?.id === 'string' ? paymentLinkEntity.id : '';
+    if (!RAZORPAY_ID_RE.test(linkId)) {
+      return NextResponse.json({ ok: true, event: eventType, handled: false });
+    }
+    const paymentId = typeof payment?.id === 'string' ? payment.id : '';
+    const orderId =
+      (typeof payment?.order_id === 'string' && payment.order_id) ||
+      (typeof paymentLinkEntity?.order_id === 'string' && paymentLinkEntity.order_id) ||
+      '';
+    const amount =
+      payment && typeof payment.amount === 'number'
+        ? payment.amount
+        : paymentLinkEntity && typeof paymentLinkEntity.amount_paid === 'number'
+          ? paymentLinkEntity.amount_paid
+          : null;
+
+    if (!isIgnoredRequest(request)) {
+      try {
+        const db = await getDb();
+        const chg = orderStatusChangeUpdate('verified', {
+          note: `Payment captured (webhook ${eventType}${paymentId ? ` ${paymentId}` : ''})`,
+          actor: 'system',
+        });
+        const set: Record<string, unknown> = { ...chg.$set };
+        if (paymentId) set.razorpayPaymentId = paymentId;
+        if (orderId) set.razorpayOrderId = orderId;
+        if (typeof amount === 'number' && amount > 0) set.capturedPaise = amount;
+
+        await db.collection('orders').updateOne(
+          { razorpayPaymentLinkId: linkId, status: 'created' },
+          { $set: set, $push: chg.$push } as never,
+        );
+      } catch {
+        // Swallow: still acknowledge so Razorpay does not retry a write we may have partially done.
+      }
+    }
+    return NextResponse.json({ ok: true, event: eventType, handled: true });
+  }
 
   const razorpayOrderId =
     (typeof payment?.order_id === 'string' && payment.order_id) ||

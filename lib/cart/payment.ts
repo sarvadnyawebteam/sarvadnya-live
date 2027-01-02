@@ -258,3 +258,180 @@ export async function fetchOrderAmountPaise(razorpayOrderId: string): Promise<nu
     return null;
   }
 }
+
+// ─── Direct "pay any amount" Payment Links seam (2027-01-02) ────────────────────────────────
+//
+// CHANGE: 2027-01-02 — the top-bar "Pay" link previously pointed at the fixed razorpay.me
+// handle. That hosted page accepts any amount, but its own bundle hardcodes
+// `callback_url: location.href` (the razorpay.me page), so it cannot return a payer to this
+// site with a receipt. This seam creates a per-payment Razorpay Payment Link with an explicit
+// callback_url back to /pay/receipt. The amount is still chosen by the payer (the site asks
+// for it), but the link is fixed to that amount before the payer reaches Razorpay. All
+// gateway interactions stay in this one mode-aware module so assertKeys() still gates both
+// test and live keys.
+
+export interface CreatePaymentLinkInput {
+  amountPaise: number;
+  referenceId: string;
+  description: string;
+  callbackUrl: string;
+  customer: { name: string; email: string; phone: string };
+  notes?: Record<string, string>;
+}
+
+export interface RazorpayPaymentLink {
+  id: string;
+  shortUrl: string;
+  amount: number;
+  currency: string;
+  referenceId: string;
+}
+
+/** Create a Razorpay Payment Link that returns the payer to our receipt page. */
+export async function createPaymentLink({
+  amountPaise,
+  referenceId,
+  description,
+  callbackUrl,
+  customer,
+  notes,
+}: CreatePaymentLinkInput): Promise<RazorpayPaymentLink> {
+  if (!Number.isSafeInteger(amountPaise) || amountPaise <= 0) {
+    throw new Error('createPaymentLink: amountPaise must be a positive integer number of paise.');
+  }
+  if (typeof referenceId !== 'string' || !referenceId || referenceId.length > MAX_RECEIPT) {
+    throw new Error('createPaymentLink: referenceId is required and must be 40 characters or fewer.');
+  }
+  if (typeof callbackUrl !== 'string' || !callbackUrl) {
+    throw new Error('createPaymentLink: callbackUrl is required.');
+  }
+  try {
+    const parsed = new URL(callbackUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      throw new Error('unsupported protocol');
+    }
+  } catch {
+    throw new Error('createPaymentLink: callbackUrl must be a valid http(s) URL.');
+  }
+  if (!customer || typeof customer.name !== 'string' || !customer.name || typeof customer.email !== 'string' || !customer.email || typeof customer.phone !== 'string' || !customer.phone) {
+    throw new Error('createPaymentLink: customer name, email and phone are required.');
+  }
+
+  const safeNotes: Record<string, string> = {};
+  if (notes) {
+    for (const [k, v] of Object.entries(notes)) {
+      if (typeof v === 'string' && v) safeNotes[k] = v.slice(0, MAX_NOTE_LENGTH);
+    }
+  }
+
+  const link = await getClient().paymentLink.create({
+    amount: amountPaise,
+    currency: 'INR',
+    reference_id: referenceId,
+    description: description.slice(0, 2048),
+    customer: {
+      name: customer.name,
+      email: customer.email,
+      contact: customer.phone,
+    },
+    notify: { email: true, sms: true },
+    reminder_enable: false,
+    callback_url: callbackUrl,
+    callback_method: 'get',
+    ...(Object.keys(safeNotes).length ? { notes: safeNotes } : {}),
+  });
+
+  const amount = typeof link.amount === 'string' ? Number(link.amount) : link.amount;
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new Error('createPaymentLink: Razorpay returned an unusable amount for this link.');
+  }
+  if (typeof link.id !== 'string' || !link.id || typeof link.short_url !== 'string' || !link.short_url) {
+    throw new Error('createPaymentLink: Razorpay returned an unusable payment link.');
+  }
+
+  return {
+    id: link.id,
+    shortUrl: link.short_url,
+    amount,
+    currency: typeof link.currency === 'string' && link.currency ? link.currency : 'INR',
+    referenceId: typeof link.reference_id === 'string' && link.reference_id ? link.reference_id : referenceId,
+  };
+}
+
+/**
+ * Verify the query-string signature Razorpay appends to a Payment Link callback.
+ *
+ * Razorpay signs `${paymentLinkId}|${referenceId}|${status}|${paymentId}` with
+ * HMAC-SHA256 keyed by the API secret. Compared with crypto.timingSafeEqual, never `===`,
+ * and rejects malformed input without throwing. This is the ONLY trust boundary for the
+ * direct-pay receipt; the amount and customer details are then fetched server-to-server
+ * from Razorpay, never taken from the callback URL.
+ */
+export function verifyPaymentLinkSignature({
+  paymentLinkId,
+  referenceId,
+  status,
+  paymentId,
+  signature,
+}: {
+  paymentLinkId: string;
+  referenceId: string;
+  status: string;
+  paymentId: string;
+  signature: string;
+}): boolean {
+  const secret = readSecret();
+  if (!secret || !paymentLinkId || !paymentId || !status || typeof referenceId !== 'string' || typeof signature !== 'string' || !signature) {
+    return false;
+  }
+  if (!/^[0-9a-f]{64}$/i.test(signature)) return false;
+
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(`${paymentLinkId}|${referenceId}|${status}|${paymentId}`)
+    .digest('hex');
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(signature.toLowerCase(), 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+export interface RazorpayPaymentDetails {
+  id: string;
+  orderId: string | null;
+  amountPaise: number;
+  currency: string;
+  status: string;
+  captured: boolean;
+  email: string;
+  contact: string;
+  method: string;
+  createdAt: Date | null;
+}
+
+/**
+ * Read a payment back from Razorpay after a verified Payment Link callback. Returns null on
+ * ANY failure so the caller can show an honest error instead of inventing a receipt amount.
+ */
+export async function fetchPaymentDetails(paymentId: string): Promise<RazorpayPaymentDetails | null> {
+  if (typeof paymentId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(paymentId)) return null;
+  try {
+    const payment = await getClient().payments.fetch(paymentId);
+    const amount = typeof payment.amount === 'string' ? Number(payment.amount) : payment.amount;
+    if (!Number.isSafeInteger(amount) || amount <= 0) return null;
+    return {
+      id: typeof payment.id === 'string' ? payment.id : '',
+      orderId: typeof payment.order_id === 'string' && payment.order_id ? payment.order_id : null,
+      amountPaise: amount,
+      currency: typeof payment.currency === 'string' && payment.currency ? payment.currency : 'INR',
+      status: typeof payment.status === 'string' ? payment.status : '',
+      captured: payment.captured === true || payment.status === 'captured',
+      email: typeof payment.email === 'string' ? payment.email : '',
+      contact: typeof payment.contact === 'string' ? String(payment.contact) : '',
+      method: typeof payment.method === 'string' ? payment.method : '',
+      createdAt: typeof payment.created_at === 'number' ? new Date(payment.created_at * 1000) : null,
+    };
+  } catch {
+    return null;
+  }
+}

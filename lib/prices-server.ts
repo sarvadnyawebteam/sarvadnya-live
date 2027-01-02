@@ -23,6 +23,8 @@ function toPriceItem(d: Record<string, unknown>): PriceItem | null {
   const basePaise = typeof d.basePaise === 'number' && Number.isSafeInteger(d.basePaise) && d.basePaise >= 0 ? d.basePaise : 0;
   const gstPct = typeof d.gstPct === 'number' && Number.isInteger(d.gstPct) && d.gstPct >= 0 && d.gstPct <= 100 ? d.gstPct : 0;
   const discountPaise = typeof d.discountPaise === 'number' && Number.isSafeInteger(d.discountPaise) && d.discountPaise >= 0 ? d.discountPaise : 0;
+  // CHANGE: 2027-01-02 — preserve the discount-before-GST flag for TSS 2-year rows.
+  const discountBeforeGst = d.discountBeforeGst === true;
   return {
     slug,
     name: typeof d.name === 'string' && d.name ? d.name : slug,
@@ -31,18 +33,22 @@ function toPriceItem(d: Record<string, unknown>): PriceItem | null {
     basePaise,
     gstPct,
     discountPaise,
-    payablePaise: computePayablePaise(basePaise, gstPct, discountPaise),
+    payablePaise: computePayablePaise(basePaise, gstPct, discountPaise, discountBeforeGst),
     pairsWith: Array.isArray(d.pairsWith) ? d.pairsWith.filter((x): x is string => typeof x === 'string') : [],
     addonSlugs: Array.isArray(d.addonSlugs) ? d.addonSlugs.filter((x): x is string => typeof x === 'string') : [],
     moduleSlugs: Array.isArray(d.moduleSlugs) ? d.moduleSlugs.filter((x): x is string => typeof x === 'string') : [],
     priceStatus: d.priceStatus === 'priced' || d.priceStatus === 'unpriced' || d.priceStatus === 'inactive' ? d.priceStatus : 'inactive',
     discountLabel: typeof d.discountLabel === 'string' && d.discountLabel ? d.discountLabel : undefined,
+    ...(discountBeforeGst ? { discountBeforeGst: true } : {}),
     sortOrder: typeof d.sortOrder === 'number' && Number.isInteger(d.sortOrder) ? d.sortOrder : 0,
     ...(d.updatedAt ? { updatedAt: d.updatedAt instanceof Date ? d.updatedAt.toISOString() : String(d.updatedAt) } : {}),
   };
 }
 
-export async function getPrices(): Promise<PriceItem[]> {
+// CHANGE: 2027-01-02 — return the actual source alongside the rows. The old route guessed
+// source from `prices.length <= 17`, which mislabeled a 17-doc live collection as fallback
+// after the temporary ₹1 trial doc was removed (live and fallback both have 17 rows now).
+export async function getPricesWithSource(): Promise<{ items: PriceItem[]; source: 'mongo' | 'fallback' }> {
   try {
     const db = await getDb();
     const docs = await db
@@ -51,12 +57,18 @@ export async function getPrices(): Promise<PriceItem[]> {
       .sort({ category: 1, sortOrder: 1, slug: 1 })
       .limit(400)
       .toArray();
-    if (!docs.length) return PRICES_FALLBACK as unknown as PriceItem[];
+    if (!docs.length) return { items: PRICES_FALLBACK as unknown as PriceItem[], source: 'fallback' };
     const mapped = docs.map((d) => toPriceItem(d as unknown as Record<string, unknown>)).filter((x): x is PriceItem => x !== null);
-    return mapped.length ? mapped : (PRICES_FALLBACK as unknown as PriceItem[]);
+    return mapped.length
+      ? { items: mapped, source: 'mongo' }
+      : { items: PRICES_FALLBACK as unknown as PriceItem[], source: 'fallback' };
   } catch {
-    return PRICES_FALLBACK as unknown as PriceItem[];
+    return { items: PRICES_FALLBACK as unknown as PriceItem[], source: 'fallback' };
   }
+}
+
+export async function getPrices(): Promise<PriceItem[]> {
+  return (await getPricesWithSource()).items;
 }
 
 export async function getPriceBySlug(slug: string): Promise<PriceItem | null> {

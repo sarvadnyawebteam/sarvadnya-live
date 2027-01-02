@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPrices } from '@/lib/prices-server';
+import { getPricesWithSource } from '@/lib/prices-server';
 import { PUBLIC_API_CACHE } from '@/lib/api-cache';
 
 // CHANGE: 2026-10-02 — public price list API (SP-1 cart build).
@@ -20,11 +20,12 @@ export const maxDuration = 30;
 // CDN freshness is controlled by the explicit Cache-Control header + the next.config.js allowlist.
 
 export async function GET() {
-  const prices = await getPrices();
+  // CHANGE: 2027-01-02 — source comes from the actual DB read, not a length heuristic.
+  const { items, source } = await getPricesWithSource();
   return NextResponse.json(
     {
-      items: prices,
-      source: prices.length <= 17 && prices.length > 0 ? 'fallback' : 'mongo',
+      items,
+      source,
       updatedAt: new Date().toISOString(),
     },
     {

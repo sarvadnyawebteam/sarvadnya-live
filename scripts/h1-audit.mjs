@@ -22,6 +22,8 @@ const ALLOWLIST = new Set([
   'app/(site)/careers/reset-password/page.tsx',
   'app/(site)/checkout/success/VerifyResult.tsx',
   'app/(site)/demo/checkout/success/VerifyResult.tsx',
+  // CHANGE: 2027-01-02 — direct-pay receipt: one <h1> per state (checking | success | failed).
+  'app/(site)/pay/receipt/PayVerifyResult.tsx',
 ])
 
 function walk(dir, out = []) {

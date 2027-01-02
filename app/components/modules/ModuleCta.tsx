@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { CalendarDays, MessageSquare, Phone, Tag } from "lucide-react";
 import UnifiedContactModal, { FormType } from "../UnifiedContactModal";
+import BuyNowButton from "../cart/BuyNowButton";
+import { useCart } from "@/lib/cart/store";
+import { formatINR } from "@/lib/cart/format";
+import { isSellable } from "@/lib/prices";
 
 /**
  * CHANGE: 2026-11-02 — conversion block for /modules/[slug].
@@ -13,6 +17,7 @@ import UnifiedContactModal, { FormType } from "../UnifiedContactModal";
  */
 export default function ModuleCta({
   title,
+  slug,
   pricing,
   brochureUrl,
   heading = "Book a live TallyPrime demo",
@@ -24,6 +29,8 @@ export default function ModuleCta({
   ],
 }: {
   title: string;
+  /** CHANGE: 2027-01-02 — price-catalogue slug, used to show the GST-inclusive total + Buy Now. */
+  slug?: string;
   pricing?: { label: string; price: string }[];
   brochureUrl: string;
   /** CHANGE: 2026-11-16 — optional DMS copy; existing modules keep the defaults. */
@@ -36,6 +43,9 @@ export default function ModuleCta({
     type: "demo",
   });
   const [showPrice, setShowPrice] = useState(false);
+  const { resolve } = useCart();
+  const priceItem = slug ? resolve(slug) : null;
+  const canBuy = priceItem !== null && isSellable(priceItem);
 
   // CHANGE: 2026-11-16 — strip the trailing "for/in TallyPrime" once, so the WhatsApp
   // message does not read "… for TallyPrime in TallyPrime" and the price heading is clean.
@@ -74,17 +84,29 @@ export default function ModuleCta({
                   View module price
                 </button>
               ) : (
-                <ul className="space-y-2">
-                  {pricing.map((row) => (
-                    <li
-                      key={row.label}
-                      className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-[#C5E3E3] bg-[#E5F4F4] px-4 py-2.5"
-                    >
-                      <span className="text-xs font-bold text-slate-700">{row.label}</span>
-                      <span className="font-mono text-base font-black text-[#006569]">{row.price}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="space-y-2">
+                  <ul className="space-y-2">
+                    {pricing.map((row) => (
+                      <li
+                        key={row.label}
+                        className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-[#C5E3E3] bg-[#E5F4F4] px-4 py-2.5"
+                      >
+                        <span className="text-xs font-bold text-slate-700">{row.label}</span>
+                        <span className="text-right">
+                          <span className="block font-mono text-base font-black text-[#006569]">{row.price}</span>
+                          {canBuy && priceItem && (
+                            <span className="mt-0.5 block text-[10px] font-bold text-slate-500">
+                              + 18% GST &middot; {formatINR(priceItem.payablePaise)} total
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {canBuy && slug && (
+                    <BuyNowButton slug={slug} label="Buy Now" className="w-full sm:w-auto" />
+                  )}
+                </div>
               )}
             </div>
           </div>

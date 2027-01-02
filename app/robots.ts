@@ -24,6 +24,9 @@ const PRIVATE_PATHS = [
   '/checkout/',
   '/checkout/success',
   '/checkout/success/',
+  // CHANGE: 2027-01-02 — direct pay-any-amount page + receipt are transaction surfaces.
+  '/pay',
+  '/pay/',
   '/sarvadnya-mobile.mp4',
   '/sarvadnya%20trial%202.mp4',
   // CHANGE: 2026-11-12 — the /team hero video follows the same policy as the two hero videos

@@ -333,7 +333,11 @@ export default function TSSPage() {
       <section className="py-12 px-6 max-w-7xl mx-auto">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">TSS Pricing</h2>
-          <p className="text-slate-500 font-medium max-w-2xl mx-auto">All plans include 18% GST. Choose the plan that fits your team size.</p>
+          {/* CHANGE: 2027-01-02 — owner: 10% off is on the 2-year base price first, then 18% GST. */}
+          <p className="text-slate-500 font-medium max-w-2xl mx-auto">
+            All plans include 18% GST. On 2-year plans, the 10% discount is applied to the base
+            price first, then 18% GST is added.
+          </p>
         </div>
 
         {/* Desktop Table */}
@@ -377,7 +381,7 @@ export default function TSSPage() {
             </tbody>
           </table>
           <div className="px-6 py-4 bg-slate-50 border-t border-slate-200">
-            <p className="text-[11px] text-slate-500 text-center">Prices are inclusive of 18% GST. Contact our sales team for more price options.</p>
+            <p className="text-[11px] text-slate-500 text-center">Prices are inclusive of 18% GST. 2-year plans: 10% off base price first, then 18% GST. Contact our sales team for more price options.</p>
           </div>
         </div>
 

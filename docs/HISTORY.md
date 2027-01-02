@@ -17,6 +17,10 @@
 
 ## Index (newest first)
 
+### 2027-01
+
+- [2027-01-02 — Pay-any-amount top-bar flow + Razorpay Payment Link return receipt (`/pay` → `/pay/receipt`), ₹1 trial removed everywhere incl. live DB, module hero Buy Now + 18% GST for published-price modules (CFA/Housing/SalesMan/Container/Garment), TSS 2-year 10% off base first then 18% GST (9,558/28,674/14,337), nested admin price-manager parity; typecheck/build/tests/guards + live probe green](history/2027-01-02-pay-any-amount-receipt-modules-buy-now-tss-gst.md)
+
 ### 2026-12
 
 - [2026-12-31 — Tally on Mobile: role-benefit copy (owner, sales team, accounts team + controlled access), new owner-supplied headline/subheading and 6-feature list (incl. E-Way Bill & E-Invoice), and removed third-party Biz Analyst / By Khatabook branding from page copy, search, find-solution, Sara, partner row, email signature and download screenshots; kept Tally on Mobile title; typecheck/checks/sara/news suites pass](history/2026-12-31-tally-on-mobile-role-benefits-remove-third-party-branding.md)

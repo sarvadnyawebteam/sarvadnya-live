@@ -15,10 +15,13 @@ export default function BuyNowButton({
   slug,
   label = 'Buy Now!',
   className = '',
+  variant = 'default',
 }: {
   slug: string;
   label?: string;
   className?: string;
+  /** CHANGE: 2027-01-02 — `hero` matches the dark module hero CTA row. */
+  variant?: 'default' | 'hero';
 }) {
   const { resolve, add } = useCart();
   const [open, setOpen] = useState(false);
@@ -32,7 +35,9 @@ export default function BuyNowButton({
       return pair !== null && isSellable(pair);
     });
 
-  const base = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#006569] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#045A57] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2';
+  const base = variant === 'hero'
+    ? 'inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#D4EAEA] bg-[#D4EAEA] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#033B38] shadow-[0_2px_0_0_#033B38] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#033B38]'
+    : 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#006569] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#045A57] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2';
 
   return (
     <>

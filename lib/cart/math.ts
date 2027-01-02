@@ -140,8 +140,16 @@ export function computeTotals(items: unknown, known: ReadonlyMap<string, PriceIt
     if (!price || !isSellableForTotals(price)) continue;
     const unitPaise = Math.round(price.payablePaise);
     const lineSubtotal = price.basePaise * item.qty;
-    const lineGst = taxFor(lineSubtotal, price.gstPct);
-    const lineDiscount = Math.min(price.discountPaise, price.basePaise + lineGst) * item.qty;
+    // CHANGE: 2027-01-02 — TSS 2-year rows discount the base first, then GST is charged on
+    // the discounted taxable value (9,000 − 900 = 8,100 + 18% = 9,558). Other rows keep the
+    // legacy base + GST − discount order.
+    const unitDiscountCap = price.discountBeforeGst
+      ? price.basePaise
+      : price.basePaise + taxFor(price.basePaise, price.gstPct);
+    const lineDiscountUnit = Math.min(price.discountPaise, unitDiscountCap);
+    const lineDiscount = lineDiscountUnit * item.qty;
+    const taxableBasePaise = price.discountBeforeGst ? Math.max(0, price.basePaise - lineDiscountUnit) : price.basePaise;
+    const lineGst = taxFor(taxableBasePaise * item.qty, price.gstPct);
     const lineTotal = unitPaise * item.qty;
     lines.push({
       slug: item.slug,

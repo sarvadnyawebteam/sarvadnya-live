@@ -119,6 +119,9 @@ const writeRoutes = [
   'app/api/upload/chunk/route.ts',
   'app/api/cart/order/route.ts',
   'app/api/cart/verify/route.ts',
+  // CHANGE: 2027-01-02 — direct-pay Payment Link create + return verification routes.
+  'app/api/pay/create/route.ts',
+  'app/api/pay/verify/route.ts',
   // CHANGE: 2026-10-17 — Razorpay server-to-server webhook (go-live). Signature-verified AND
   // per-IP rate-limited, so removing either protection fails this audit.
   'app/api/cart/webhook/route.ts',

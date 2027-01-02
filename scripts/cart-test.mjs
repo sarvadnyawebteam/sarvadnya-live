@@ -10,7 +10,7 @@
 // Run: npm run test:cart
 
 import assert from 'node:assert/strict';
-import { PRICES_FALLBACK, getFallbackPriceItem, isKnownSlug, computePayablePaise, PAYMENT_TRIAL_SLUG } from '../lib/prices-catalog.mjs';
+import { PRICES_FALLBACK, getFallbackPriceItem, isKnownSlug, computePayablePaise } from '../lib/prices-catalog.mjs';
 import {
   MAX_QTY,
   MAX_CART_LINES,
@@ -60,10 +60,24 @@ check('catalogue: upgrade = ₹39,825 (25% off 53,100)', () => {
   assert.equal(item.discountLabel, '25% OFF');
 });
 
-check('catalogue: TSS 2-year rows match the page exactly', () => {
-  assert.equal(getFallbackPriceItem('tss-single-2yr').payablePaise, 849_600); // 8,496
-  assert.equal(getFallbackPriceItem('tss-multi-2yr').payablePaise, 2_548_800); // 25,488
-  assert.equal(getFallbackPriceItem('tss-auditor-2yr').payablePaise, 1_274_400); // 12,744
+// CHANGE: 2027-01-02 — owner pricing rule: 2-year base = 2 × 1-year; 10% off is on the
+// BASE, then 18% GST is charged on the discounted taxable value (not discount after GST).
+check('catalogue: TSS 2-year rows discount base 10% then add 18% GST', () => {
+  const cases = [
+    ['tss-single-2yr', 900_000, 90_000, 145_800, 955_800], // 9,000 − 900 = 8,100 + 18% = 9,558
+    ['tss-multi-2yr', 2_700_000, 270_000, 437_400, 2_867_400], // 27,000 − 2,700 = 24,300 + 18% = 28,674
+    ['tss-auditor-2yr', 1_350_000, 135_000, 218_700, 1_433_700], // 13,500 − 1,350 = 12,150 + 18% = 14,337
+  ];
+  for (const [slug, base, discount, gst, payable] of cases) {
+    const item = getFallbackPriceItem(slug);
+    assert.equal(item.basePaise, base, `${slug} base`);
+    assert.equal(item.discountPaise, discount, `${slug} discount`);
+    assert.equal(item.discountBeforeGst, true, `${slug} flag`);
+    assert.equal(item.gstPct, 18, `${slug} GST pct`);
+    assert.equal(item.payablePaise, payable, `${slug} payable`);
+    assert.equal(computePayablePaise(item.basePaise, item.gstPct, item.discountPaise, true), payable, `${slug} formula`);
+    assert.equal(item.payablePaise, base - discount + gst, `${slug} arithmetic`);
+  }
 });
 
 check('catalogue: TSS 1-year rows match the page exactly', () => {
@@ -78,10 +92,28 @@ check('catalogue: tallydrive extra storage = ₹1,200 with 0% GST', () => {
   assert.equal(item.payablePaise, 120_000);
 });
 
-check('catalogue: modules are unpriced structure (₹0, not sellable)', () => {
-  for (const m of PRICES_FALLBACK.filter((p) => p.category === 'modules')) {
-    assert.equal(m.priceStatus, 'unpriced');
-    assert.equal(m.payablePaise, 0);
+// CHANGE: 2027-01-02 — published-price modules are sellable and always add 18% GST; the
+// on-request transport module and unpublished Excel importer stay unpriced structure rows.
+check('catalogue: priced modules add 18% GST; on-request modules stay unpriced', () => {
+  const expected = {
+    'cf-agencies': 2_950_000, // 25,000 + 18% = 29,500
+    'housing-societies': 2_124_000, // 18,000 + 18% = 21,240
+    'sales-commission': 531_000, // 4,500 + 18% = 5,310
+    'container-handling': 2_124_000, // 18,000 + 18% = 21,240
+    'garment-retail': 1_770_000, // 15,000 + 18% = 17,700
+  };
+  for (const [slug, payablePaise] of Object.entries(expected)) {
+    const item = getFallbackPriceItem(slug);
+    assert.ok(item, `${slug} missing`);
+    assert.equal(item.priceStatus, 'priced', `${slug} status`);
+    assert.equal(item.gstPct, 18, `${slug} GST`);
+    assert.equal(item.payablePaise, payablePaise, `${slug} payable`);
+  }
+  for (const slug of ['logistics-transport', 'excel-to-tally']) {
+    const m = getFallbackPriceItem(slug);
+    assert.ok(m, `${slug} missing`);
+    assert.equal(m.priceStatus, 'unpriced', `${slug} status`);
+    assert.equal(m.payablePaise, 0, `${slug} payable`);
   }
   assert.ok(PRICES_FALLBACK.filter((p) => p.category === 'modules').length >= 7);
 });
@@ -89,16 +121,6 @@ check('catalogue: modules are unpriced structure (₹0, not sellable)', () => {
 check('catalogue: every priced slug is unique', () => {
   const slugs = new Set(PRICES_FALLBACK.map((p) => p.slug));
   assert.equal(slugs.size, PRICES_FALLBACK.length);
-});
-
-// CHANGE: 2026-10-17 — the TEMPORARY ₹1 live payment trial must be exactly ₹1 and sellable.
-// ⚠️ Remove this check together with the catalogue entry (see AGENTS.md §25).
-check('catalogue: ₹1 payment trial is exactly 100 paise and sellable', () => {
-  const item = getFallbackPriceItem(PAYMENT_TRIAL_SLUG);
-  assert.ok(item, 'payment trial item is missing from the catalogue');
-  assert.equal(item.payablePaise, 100);
-  assert.equal(item.gstPct, 0);
-  assert.equal(item.priceStatus, 'priced');
 });
 
 // ---------------------------------------------------------------- pure math
@@ -155,13 +177,14 @@ check('math: single TallyPrime Silver line = ₹26,550 incl 18% GST, no discount
   assert.equal(totals.itemCount, 1);
 });
 
-check('math: discounted TSS 2-year line shows base+GST, discount and net', () => {
+check('math: discounted TSS 2-year line discounts base first then GST (9,000−900+18%=9,558)', () => {
   const totals = computeTotals([{ slug: 'tss-single-2yr', qty: 1 }], known);
   const line = totals.lines[0];
-  assert.equal(line.subtotalPaise, 810_000);
+  assert.equal(line.subtotalPaise, 900_000);
   assert.equal(line.gstPaise, 145_800);
-  assert.equal(line.discountPaise, 106_200);
-  assert.equal(totals.totalPaise, 849_600);
+  assert.equal(line.discountPaise, 90_000);
+  assert.equal(line.totalPaise, 955_800);
+  assert.equal(totals.totalPaise, 955_800);
   assert.equal(totals.totalPaise, totals.subtotalPaise + totals.gstPaise - totals.discountPaise);
 });
 
@@ -185,7 +208,7 @@ check('math: quantity scales the line but not the unit price', () => {
 });
 
 check('math: unpriceable modules never enter totals (₹0 or line-free)', () => {
-  const totals = computeTotals([{ slug: 'cf-agencies', qty: 1 }, { slug: 'tallyprime-silver', qty: 1 }], known);
+  const totals = computeTotals([{ slug: 'logistics-transport', qty: 1 }, { slug: 'tallyprime-silver', qty: 1 }], known);
   assert.equal(totals.lines.length, 1);
   assert.equal(totals.totalPaise, 2_655_000);
 });
@@ -223,13 +246,14 @@ check('row view: gold upgrade carries strike/discount/save exactly as the page p
   assert.equal(row.save, 'You save 13,275/-');
 });
 
-check('row view: TSS 2-year save string matches the page', () => {
+check('row view: TSS 2-year shows base 9,000, GST on 8,100, final 9,558 and save 900', () => {
   const row = priceRowView(getFallbackPriceItem('tss-single-2yr'));
-  assert.equal(row.base, '8,100');
+  assert.equal(row.base, '9,000');
   assert.equal(row.gst, '1,458');
-  assert.equal(row.total, '8,496/-');
-  assert.equal(row.strike, '9,558');
-  assert.equal(row.save, 'You save 1,062/-');
+  assert.equal(row.total, '9,558/-');
+  assert.equal(row.strike, '10,620');
+  assert.equal(row.discount, '10% OFF');
+  assert.equal(row.save, 'You save 900/-');
 });
 
 // ---------------------------------------------------------------- validation
@@ -252,7 +276,7 @@ check('validate: rejects a mismatched payablePaise (UI/server disagreement)', ()
 });
 
 check('validate: unpriced rows must be all-zero', () => {
-  const module = getFallbackPriceItem('cf-agencies');
+  const module = getFallbackPriceItem('logistics-transport');
   const r = validatePriceItem({ ...module, basePaise: 1 }, new Set());
   assert.equal(r.ok, false);
   assert.ok(r.errors.priceStatus || r.errors.basePaise);
@@ -294,7 +318,10 @@ check('isKnownSlug / computePayablePaise basics', () => {
   assert.equal(isKnownSlug('tallyprime-silver'), true);
   assert.equal(isKnownSlug('nope'), false);
   assert.equal(computePayablePaise(22_500, 18, 0), 26_550);
-  assert.equal(computePayablePaise(8_100, 18, 1_062), 8_496);
+  assert.equal(computePayablePaise(45_000, 18, 13_275), 39_825);
+  assert.equal(computePayablePaise(9_000, 18, 900, true), 9_558);
+  assert.equal(computePayablePaise(27_000, 18, 2_700, true), 28_674);
+  assert.equal(computePayablePaise(13_500, 18, 1_350, true), 14_337);
   assert.equal(computePayablePaise(0, 0, 0), 0);
 });
 

@@ -21,9 +21,6 @@ import {
 
 export type { PriceItem, PriceStatus } from './prices-catalog.mjs';
 export { computePayablePaise, getFallbackPriceItem } from './prices-catalog.mjs';
-// CHANGE: 2026-10-17 — re-export the TEMPORARY ₹1 payment-trial slug so the trial page imports
-// it from this typed facade (see prices-catalog.mjs / AGENTS.md §25).
-export { PAYMENT_TRIAL_SLUG } from './prices-catalog.mjs';
 
 /** Slugs that are safe to sell right now (priced + active). Inactive items are excluded
  *  by the caller; `priced` is the only sellable status. */
@@ -69,13 +66,20 @@ export interface PriceRowView {
 /**
  * Derive the pages' display strings from a PriceItem.
  * base = "22,500", gst = "4,050", total = "26,550/-", and for discounted rows
- * strike = base + GST ("9,558"), discount = the stored label ("10% OFF") and
- * save = "You save 1,062/-". String-for-string identical to the hardcoded rows they replace.
+ * strike = the no-discount total (base + GST on base), discount = the stored label
+ * ("10% OFF") and save = the base discount. For discountBeforeGst rows (TSS 2-year),
+ * GST is computed on the discounted taxable base and save is the base discount.
  */
 export function priceRowView(item: PriceItem): PriceRowView {
   const basePaise = Math.max(0, item.basePaise);
-  const gstPaise = Math.round((basePaise * item.gstPct) / 100);
-  const discounted = item.discountPaise > 0;
+  const discountPaise = Math.max(0, item.discountPaise);
+  // CHANGE: 2027-01-02 — TSS 2-year rows discount the base first, then charge 18% GST on
+  // the discounted taxable value. The GST column shows that actual GST; the struck price
+  // stays the no-discount total (base + GST on base) and "You save" is the base discount.
+  const taxableBasePaise = item.discountBeforeGst ? Math.max(0, basePaise - discountPaise) : basePaise;
+  const gstPaise = Math.round((taxableBasePaise * item.gstPct) / 100);
+  const preDiscountTotalPaise = basePaise + Math.round((basePaise * item.gstPct) / 100);
+  const discounted = discountPaise > 0;
   return {
     product: item.name,
     validity: item.validity ?? '',
@@ -84,9 +88,9 @@ export function priceRowView(item: PriceItem): PriceRowView {
     total: `${formatRupeesPlain(item.payablePaise)}/-`,
     ...(discounted
       ? {
-          strike: formatRupeesPlain(basePaise + gstPaise),
+          strike: formatRupeesPlain(preDiscountTotalPaise),
           discount: item.discountLabel ?? 'Special price',
-          save: `You save ${formatRupeesPlain(item.discountPaise)}/-`,
+          save: `You save ${formatRupeesPlain(discountPaise)}/-`,
         }
       : {}),
   };
@@ -132,25 +136,33 @@ export function validatePriceItem(raw: unknown, knownSlugs: ReadonlySet<string>)
   const basePaise = typeof src.basePaise === 'number' && Number.isSafeInteger(src.basePaise) ? src.basePaise : NaN;
   const gstPct = typeof src.gstPct === 'number' && Number.isInteger(src.gstPct) ? src.gstPct : NaN;
   const discountPaise = typeof src.discountPaise === 'number' && Number.isSafeInteger(src.discountPaise) ? src.discountPaise : NaN;
+  // CHANGE: 2027-01-02 — optional flag for discount-before-GST rows (TSS 2-year plans).
+  const discountBeforeGst = src.discountBeforeGst === true;
 
   if (!Number.isSafeInteger(basePaise) || basePaise < 0) errors.basePaise = 'Base price must be a non-negative whole number of paise.';
   if (!Number.isInteger(gstPct) || gstPct < 0 || gstPct > 100) errors.gstPct = 'GST must be a whole percent between 0 and 100.';
   if (!Number.isSafeInteger(discountPaise) || discountPaise < 0) errors.discountPaise = 'Discount must be a non-negative whole number of paise.';
-  if (Number.isSafeInteger(basePaise) && Number.isSafeInteger(discountPaise) && discountPaise > basePaise + Math.round((basePaise * (Number.isInteger(gstPct) ? gstPct : 0)) / 100)) {
-    errors.discountPaise = 'Discount cannot exceed the pre-discount total (base + GST).';
+  if (Number.isSafeInteger(basePaise) && Number.isSafeInteger(discountPaise)) {
+    if (discountBeforeGst && discountPaise > basePaise) {
+      errors.discountPaise = 'Discount cannot exceed the base price.';
+    } else if (!discountBeforeGst && discountPaise > basePaise + Math.round((basePaise * (Number.isInteger(gstPct) ? gstPct : 0)) / 100)) {
+      errors.discountPaise = 'Discount cannot exceed the pre-discount total (base + GST).';
+    }
   }
 
   // payablePaise, when supplied, must equal the derivation — the admin UI computes and
   // sends it, and a mismatch means the UI and the server disagree about the money.
   const payablePaise =
     Number.isSafeInteger(basePaise) && Number.isInteger(gstPct) && Number.isSafeInteger(discountPaise)
-      ? computePayablePaise(basePaise, gstPct, discountPaise)
+      ? computePayablePaise(basePaise, gstPct, discountPaise, discountBeforeGst)
       : NaN;
   const suppliedPayable = typeof src.payablePaise === 'number' ? src.payablePaise : payablePaise;
   if (Number.isFinite(payablePaise) && suppliedPayable !== payablePaise) {
-    errors.payablePaise = 'Payable must equal base + GST − discount.';
+    errors.payablePaise = discountBeforeGst
+      ? 'Payable must equal (base − discount) + GST.'
+      : 'Payable must equal base + GST − discount.';
   }
-  if (priceStatus === 'unpriced' && (basePaise !== 0 || gstPct !== 0 || discountPaise !== 0)) {
+  if (priceStatus === 'unpriced' && (basePaise !== 0 || gstPct !== 0 || discountPaise !== 0 || discountBeforeGst)) {
     errors.priceStatus = 'Unpriced items must have zero base, GST and discount.';
   }
 
@@ -184,6 +196,7 @@ export function validatePriceItem(raw: unknown, knownSlugs: ReadonlySet<string>)
     moduleSlugs,
     priceStatus: priceStatus as PriceStatus,
     discountLabel,
+    ...(discountBeforeGst ? { discountBeforeGst: true } : {}),
     sortOrder,
     updatedAt: new Date().toISOString(),
   };
